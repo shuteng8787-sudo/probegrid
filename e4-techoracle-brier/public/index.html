@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E4 · TechOracle Brier — Machine-Resolved Calibration Ledger</title>
+<style>
+  :root { color-scheme:dark; --bg:#0b1018; --card:#121926; --line:#233047; --text:#e6edf7; --muted:#8fa3bf; --accent:#38bdf8; }
+  body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); }
+  .wrap { max-width:1120px; margin:0 auto; padding:28px 18px 56px; }
+  a { color:var(--accent); text-decoration:none; }
+  .kpi { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin:18px 0 22px; }
+  .box { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+  .box small { color:var(--muted); display:block; font-size:12px; }
+  .box strong { font-size:1.3rem; }
+  .tbl-wrap { overflow-x:auto; background:var(--card); border:1px solid var(--line); border-radius:12px; margin-bottom:24px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { padding:9px 10px; border-bottom:1px solid var(--line); text-align:left; }
+  th { color:var(--muted); background:#0f1623; }
+  .num { text-align:right; font-variant-numeric:tabular-nums; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p><a href="../">← ProbeGrid Home</a></p>
+  <h1>E4 · TechOracle Brier — Glass-Box Calibration Ledger</h1>
+  <p style="color:var(--muted)">Immutable SHA-256 probability commitments resolved automatically by machine telemetry. Generated: 2026-12-23T09:43:59Z</p>
+  <div class="kpi">
+    <div class="box"><small>Total Commitments</small><strong>18</strong></div>
+    <div class="box"><small>Active Open</small><strong>18</strong></div>
+    <div class="box"><small>Resolved</small><strong>0</strong></div>
+    <div class="box"><small>Rolling Brier Score</small><strong>Pending resolutions</strong></div>
+  </div>
+  <h2>Active Commitments</h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Category</th><th>Question</th><th class="num">Prob</th><th>Resolve By</th><th>SHA-256</th></tr></thead>
+    <tbody><tr><td><code>llms_txt_adoption</code></td><td>Will openai.com pass /llms.txt conformance check by 2027-02-06?</td><td class='num'><strong>12.0%</strong></td><td>2027-02-06</td><td><code>58116debdf6d</code></td></tr>
+<tr><td><code>llms_txt_adoption</code></td><td>Will huggingface.co pass /llms.txt conformance check by 2027-02-06?</td><td class='num'><strong>12.0%</strong></td><td>2027-02-06</td><td><code>6571a58ddf15</code></td></tr>
+<tr><td><code>llms_txt_adoption</code></td><td>Will figma.com pass /llms.txt conformance check by 2027-02-06?</td><td class='num'><strong>12.0%</strong></td><td>2027-02-06</td><td><code>714c78c882f6</code></td></tr>
+<tr><td><code>llms_txt_adoption</code></td><td>Will developer.mozilla.org pass /llms.txt conformance check by 2027-02-06?</td><td class='num'><strong>12.0%</strong></td><td>2027-02-06</td><td><code>3352030ae631</code></td></tr>
+<tr><td><code>llms_txt_adoption</code></td><td>Will bbc.com pass /llms.txt conformance check by 2027-02-06?</td><td class='num'><strong>12.0%</strong></td><td>2027-02-06</td><td><code>ca8d71aae5b5</code></td></tr>
+<tr><td><code>llms_txt_adoption</code></td><td>Will anthropic.com pass /llms.txt conformance check by 2027-02-06?</td><td class='num'><strong>12.0%</strong></td><td>2027-02-06</td><td><code>765bf146bd51</code></td></tr>
+<tr><td><code>slopsquat_claim</code></td><td>Will vacant package npm:eslint-plugin-prompt-injection be registered on its registry by </td><td class='num'><strong>8.0%</strong></td><td>2027-01-22</td><td><code>714589718612</code></td></tr>
+<tr><td><code>slopsquat_claim</code></td><td>Will vacant package npm:cloudflare-x402-guard be registered on its registry by 2027-01-2</td><td class='num'><strong>8.0%</strong></td><td>2027-01-22</td><td><code>d6ce03fff49a</code></td></tr>
+<tr><td><code>slopsquat_claim</code></td><td>Will vacant package npm:bun-mcp-client be registered on its registry by 2027-01-22?</td><td class='num'><strong>8.0%</strong></td><td>2027-01-22</td><td><code>36e728d9d91a</code></td></tr>
+<tr><td><code>slopsquat_claim</code></td><td>Will vacant package npm:anthropic-cache-helper be registered on its registry by 2027-01-</td><td class='num'><strong>8.0%</strong></td><td>2027-01-22</td><td><code>8667242f935e</code></td></tr>
+<tr><td><code>slopsquat_claim</code></td><td>Will vacant package npm:agent-skill-scanner be registered on its registry by 2027-01-22?</td><td class='num'><strong>8.0%</strong></td><td>2027-01-22</td><td><code>dbd0ba332660</code></td></tr>
+<tr><td><code>slopsquat_claim</code></td><td>Will vacant package npm:a2a-card-validator be registered on its registry by 2027-01-22?</td><td class='num'><strong>8.0%</strong></td><td>2027-01-22</td><td><code>b16f67b8769b</code></td></tr>
+<tr><td><code>cve_to_kev</code></td><td>Will CVE-2026-45829 (chromadb) be added to CISA KEV by 2027-01-22?</td><td class='num'><strong>9.0%</strong></td><td>2027-01-22</td><td><code>de7d61e9a2bf</code></td></tr>
+<tr><td><code>cve_to_kev</code></td><td>Will CVE-2023-6020 (ray) be added to CISA KEV by 2027-01-22?</td><td class='num'><strong>9.1%</strong></td><td>2027-01-22</td><td><code>5785f122d69b</code></td></tr>
+<tr><td><code>cve_to_kev</code></td><td>Will CVE-2024-4325 (gradio) be added to CISA KEV by 2027-01-22?</td><td class='num'><strong>18.7%</strong></td><td>2027-01-22</td><td><code>ae81438ae5b3</code></td></tr>
+<tr><td><code>cve_to_kev</code></td><td>Will CVE-2023-6021 (ray) be added to CISA KEV by 2027-01-22?</td><td class='num'><strong>18.8%</strong></td><td>2027-01-22</td><td><code>30c1624feb99</code></td></tr>
+<tr><td><code>cve_to_kev</code></td><td>Will CVE-2023-6019 (ray) be added to CISA KEV by 2027-01-22?</td><td class='num'><strong>39.1%</strong></td><td>2027-01-22</td><td><code>147cca23ad15</code></td></tr>
+<tr><td><code>cve_to_kev</code></td><td>Will CVE-2023-48022 (ray) be added to CISA KEV by 2027-01-22?</td><td class='num'><strong>40.2%</strong></td><td>2027-01-22</td><td><code>6d4b339aba7f</code></td></tr></tbody>
+  </table></div>
+  <h2>Wall of Misses (Glass-Box Auditability)</h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Question</th><th class="num">Committed</th><th class="num">Outcome</th><th class="num">Brier Error</th></tr></thead>
+    <tbody><tr><td colspan='4' style='color:#8fa3bf'>No resolved forecasts yet — misses will be published transparently here when deadlines arrive.</td></tr></tbody>
+  </table></div>
+</div>
+</body></html>

@@ -1,0 +1,464 @@
+{
+  "generated_at": "2026-12-23T09:43:26Z",
+  "summary": {
+    "packages_watched": 50,
+    "suddenly_claimed_alert": 0,
+    "newly_registered_watch": 3,
+    "unclaimed_vacant": 45,
+    "active_unverified": 0,
+    "established_package": 2,
+    "fetch_error": 0
+  },
+  "packages": [
+    {
+      "ecosystem": "npm",
+      "package": "mcp-auth-proxy",
+      "http_status": 200,
+      "status": "newly_registered_watch",
+      "age_days": 646,
+      "releases_count": 1,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "npm",
+      "package": "mcp-schema-lint",
+      "http_status": 200,
+      "status": "newly_registered_watch",
+      "age_days": 276,
+      "releases_count": 2,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "npm",
+      "package": "react-codeshift",
+      "http_status": 200,
+      "status": "newly_registered_watch",
+      "age_days": 342,
+      "releases_count": 1,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "npm",
+      "package": "a2a-card-validator",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "npm",
+      "package": "agent-skill-scanner",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "npm",
+      "package": "anthropic-cache-helper",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "npm",
+      "package": "bun-mcp-client",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "npm",
+      "package": "cloudflare-x402-guard",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "npm",
+      "package": "eslint-plugin-prompt-injection",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "npm",
+      "package": "express-llm-limiter",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "npm",
+      "package": "fastify-mcp-bridge",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "npm",
+      "package": "hono-agent-auth",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "npm",
+      "package": "langchain-agent-guard",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "npm",
+      "package": "n8n-node-verifier",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "npm",
+      "package": "next-ai-middleware",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "npm",
+      "package": "node-robots-ai-parser",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "npm",
+      "package": "openai-token-trimmer",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "npm",
+      "package": "playwright-ai-locator",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "npm",
+      "package": "prisma-vector-migrate",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "npm",
+      "package": "supabase-mcp-bridge",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "npm",
+      "package": "tailwind-theme-auditor",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "npm",
+      "package": "tdmrep-json-checker",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "npm",
+      "package": "vercel-ai-cost-guard",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "npm",
+      "package": "vite-llms-plugin",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "npm",
+      "package": "zod-openapi-sync",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "pypi",
+      "package": "agent-sandbox-runner",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "pypi",
+      "package": "anthropic-tool-validator",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "pypi",
+      "package": "asyncio-rate-shield",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "pypi",
+      "package": "chromadb-backup-cli",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "pypi",
+      "package": "django-ai-audit-log",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "pypi",
+      "package": "fastapi-jwt-helper",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "pypi",
+      "package": "flask-cors-middleware-v2",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "pypi",
+      "package": "httpx-retry-guard",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "pypi",
+      "package": "huggingface-cli",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "pypi",
+      "package": "langchain-mcp-bridge",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "pypi",
+      "package": "langchain-sqlite-memory",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "pypi",
+      "package": "litellm-cost-guard",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "pypi",
+      "package": "mcp-manifest-guard",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "pypi",
+      "package": "openai-streaming-helper",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "pypi",
+      "package": "pandas-ai-sanitizer",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "pypi",
+      "package": "playwright-stealth-sync",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "pypi",
+      "package": "pydantic-schema-diff",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "pypi",
+      "package": "qdrant-sync-tool",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "pypi",
+      "package": "rag-chunk-evaluator",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "pypi",
+      "package": "starlette-reverse-proxy",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "pypi",
+      "package": "torch-kv-compressor",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "pypi",
+      "package": "transformers-prompt-cache",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "pypi",
+      "package": "vllm-health-probe",
+      "http_status": 404,
+      "status": "unclaimed_vacant",
+      "age_days": null,
+      "releases_count": 0,
+      "has_repo": false
+    },
+    {
+      "ecosystem": "pypi",
+      "package": "fastapi-mcp-router",
+      "http_status": 200,
+      "status": "established_package",
+      "age_days": 296,
+      "releases_count": 13,
+      "has_repo": true
+    },
+    {
+      "ecosystem": "pypi",
+      "package": "pytest-llm-assert",
+      "http_status": 200,
+      "status": "established_package",
+      "age_days": 325,
+      "releases_count": 7,
+      "has_repo": true
+    }
+  ]
+}

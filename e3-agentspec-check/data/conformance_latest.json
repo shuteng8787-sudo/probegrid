@@ -1,0 +1,1140 @@
+{
+  "generated_at": "2026-12-23T09:43:58Z",
+  "summary": {
+    "domains_scanned": 30,
+    "llms_pass": 14,
+    "llms_partial": 0,
+    "tdmrep_pass": 0,
+    "a2a_pass": 0
+  },
+  "domains": [
+    {
+      "domain": "apify.com",
+      "specs_passed": 1,
+      "llms_txt": {
+        "spec": "llms_txt",
+        "status": "pass",
+        "score": 100,
+        "issues": []
+      },
+      "tdmrep": {
+        "spec": "tdmrep",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/tdmrep.json found.",
+            "fix_hint": "Publish W3C TDMRep JSON array at /.well-known/tdmrep.json."
+          }
+        ]
+      },
+      "a2a_agent_card": {
+        "spec": "a2a_agent_card",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/agent-card.json found.",
+            "fix_hint": "Serve valid JSON at /.well-known/agent-card.json."
+          }
+        ]
+      }
+    },
+    {
+      "domain": "cloudflare.com",
+      "specs_passed": 1,
+      "llms_txt": {
+        "spec": "llms_txt",
+        "status": "pass",
+        "score": 100,
+        "issues": []
+      },
+      "tdmrep": {
+        "spec": "tdmrep",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/tdmrep.json found.",
+            "fix_hint": "Publish W3C TDMRep JSON array at /.well-known/tdmrep.json."
+          }
+        ]
+      },
+      "a2a_agent_card": {
+        "spec": "a2a_agent_card",
+        "status": "partial",
+        "score": 85,
+        "issues": [
+          {
+            "rule_id": "MISSING_VERSION",
+            "message": "Missing required field `version`.",
+            "fix_hint": "Add a non-empty string `version`."
+          }
+        ]
+      }
+    },
+    {
+      "domain": "cursor.com",
+      "specs_passed": 1,
+      "llms_txt": {
+        "spec": "llms_txt",
+        "status": "pass",
+        "score": 100,
+        "issues": []
+      },
+      "tdmrep": {
+        "spec": "tdmrep",
+        "status": "fail",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "INVALID_JSON",
+            "message": "Body is not valid JSON.",
+            "fix_hint": "Fix JSON syntax."
+          }
+        ]
+      },
+      "a2a_agent_card": {
+        "spec": "a2a_agent_card",
+        "status": "fail",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "SOFT_404_HTML",
+            "message": "Returned HTML instead of JSON.",
+            "fix_hint": "Configure route to return raw JSON, not SPA fallback HTML."
+          }
+        ]
+      }
+    },
+    {
+      "domain": "developers.cloudflare.com",
+      "specs_passed": 1,
+      "llms_txt": {
+        "spec": "llms_txt",
+        "status": "pass",
+        "score": 100,
+        "issues": []
+      },
+      "tdmrep": {
+        "spec": "tdmrep",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/tdmrep.json found.",
+            "fix_hint": "Publish W3C TDMRep JSON array at /.well-known/tdmrep.json."
+          }
+        ]
+      },
+      "a2a_agent_card": {
+        "spec": "a2a_agent_card",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/agent-card.json found.",
+            "fix_hint": "Serve valid JSON at /.well-known/agent-card.json."
+          }
+        ]
+      }
+    },
+    {
+      "domain": "docs.anthropic.com",
+      "specs_passed": 1,
+      "llms_txt": {
+        "spec": "llms_txt",
+        "status": "pass",
+        "score": 85,
+        "issues": [
+          {
+            "rule_id": "MISSING_SUMMARY",
+            "message": "Missing `> summary` blockquote.",
+            "fix_hint": "Add a 1-line `> ...` summary below H1."
+          }
+        ]
+      },
+      "tdmrep": {
+        "spec": "tdmrep",
+        "status": "fail",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "INVALID_JSON",
+            "message": "Body is not valid JSON.",
+            "fix_hint": "Fix JSON syntax."
+          }
+        ]
+      },
+      "a2a_agent_card": {
+        "spec": "a2a_agent_card",
+        "status": "fail",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "SOFT_404_HTML",
+            "message": "Returned HTML instead of JSON.",
+            "fix_hint": "Configure route to return raw JSON, not SPA fallback HTML."
+          }
+        ]
+      }
+    },
+    {
+      "domain": "docs.github.com",
+      "specs_passed": 1,
+      "llms_txt": {
+        "spec": "llms_txt",
+        "status": "pass",
+        "score": 100,
+        "issues": []
+      },
+      "tdmrep": {
+        "spec": "tdmrep",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/tdmrep.json found.",
+            "fix_hint": "Publish W3C TDMRep JSON array at /.well-known/tdmrep.json."
+          }
+        ]
+      },
+      "a2a_agent_card": {
+        "spec": "a2a_agent_card",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/agent-card.json found.",
+            "fix_hint": "Serve valid JSON at /.well-known/agent-card.json."
+          }
+        ]
+      }
+    },
+    {
+      "domain": "docs.stripe.com",
+      "specs_passed": 1,
+      "llms_txt": {
+        "spec": "llms_txt",
+        "status": "pass",
+        "score": 85,
+        "issues": [
+          {
+            "rule_id": "MISSING_SUMMARY",
+            "message": "Missing `> summary` blockquote.",
+            "fix_hint": "Add a 1-line `> ...` summary below H1."
+          }
+        ]
+      },
+      "tdmrep": {
+        "spec": "tdmrep",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/tdmrep.json found.",
+            "fix_hint": "Publish W3C TDMRep JSON array at /.well-known/tdmrep.json."
+          }
+        ]
+      },
+      "a2a_agent_card": {
+        "spec": "a2a_agent_card",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/agent-card.json found.",
+            "fix_hint": "Serve valid JSON at /.well-known/agent-card.json."
+          }
+        ]
+      }
+    },
+    {
+      "domain": "github.com",
+      "specs_passed": 1,
+      "llms_txt": {
+        "spec": "llms_txt",
+        "status": "pass",
+        "score": 100,
+        "issues": []
+      },
+      "tdmrep": {
+        "spec": "tdmrep",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/tdmrep.json found.",
+            "fix_hint": "Publish W3C TDMRep JSON array at /.well-known/tdmrep.json."
+          }
+        ]
+      },
+      "a2a_agent_card": {
+        "spec": "a2a_agent_card",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/agent-card.json found.",
+            "fix_hint": "Serve valid JSON at /.well-known/agent-card.json."
+          }
+        ]
+      }
+    },
+    {
+      "domain": "learn.microsoft.com",
+      "specs_passed": 1,
+      "llms_txt": {
+        "spec": "llms_txt",
+        "status": "pass",
+        "score": 100,
+        "issues": []
+      },
+      "tdmrep": {
+        "spec": "tdmrep",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/tdmrep.json found.",
+            "fix_hint": "Publish W3C TDMRep JSON array at /.well-known/tdmrep.json."
+          }
+        ]
+      },
+      "a2a_agent_card": {
+        "spec": "a2a_agent_card",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/agent-card.json found.",
+            "fix_hint": "Serve valid JSON at /.well-known/agent-card.json."
+          }
+        ]
+      }
+    },
+    {
+      "domain": "linear.app",
+      "specs_passed": 1,
+      "llms_txt": {
+        "spec": "llms_txt",
+        "status": "pass",
+        "score": 100,
+        "issues": []
+      },
+      "tdmrep": {
+        "spec": "tdmrep",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/tdmrep.json found.",
+            "fix_hint": "Publish W3C TDMRep JSON array at /.well-known/tdmrep.json."
+          }
+        ]
+      },
+      "a2a_agent_card": {
+        "spec": "a2a_agent_card",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/agent-card.json found.",
+            "fix_hint": "Serve valid JSON at /.well-known/agent-card.json."
+          }
+        ]
+      }
+    },
+    {
+      "domain": "shopify.com",
+      "specs_passed": 1,
+      "llms_txt": {
+        "spec": "llms_txt",
+        "status": "pass",
+        "score": 100,
+        "issues": []
+      },
+      "tdmrep": {
+        "spec": "tdmrep",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/tdmrep.json found.",
+            "fix_hint": "Publish W3C TDMRep JSON array at /.well-known/tdmrep.json."
+          }
+        ]
+      },
+      "a2a_agent_card": {
+        "spec": "a2a_agent_card",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/agent-card.json found.",
+            "fix_hint": "Serve valid JSON at /.well-known/agent-card.json."
+          }
+        ]
+      }
+    },
+    {
+      "domain": "stripe.com",
+      "specs_passed": 1,
+      "llms_txt": {
+        "spec": "llms_txt",
+        "status": "pass",
+        "score": 100,
+        "issues": []
+      },
+      "tdmrep": {
+        "spec": "tdmrep",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/tdmrep.json found.",
+            "fix_hint": "Publish W3C TDMRep JSON array at /.well-known/tdmrep.json."
+          }
+        ]
+      },
+      "a2a_agent_card": {
+        "spec": "a2a_agent_card",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/agent-card.json found.",
+            "fix_hint": "Serve valid JSON at /.well-known/agent-card.json."
+          }
+        ]
+      }
+    },
+    {
+      "domain": "supabase.com",
+      "specs_passed": 1,
+      "llms_txt": {
+        "spec": "llms_txt",
+        "status": "pass",
+        "score": 100,
+        "issues": []
+      },
+      "tdmrep": {
+        "spec": "tdmrep",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/tdmrep.json found.",
+            "fix_hint": "Publish W3C TDMRep JSON array at /.well-known/tdmrep.json."
+          }
+        ]
+      },
+      "a2a_agent_card": {
+        "spec": "a2a_agent_card",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/agent-card.json found.",
+            "fix_hint": "Serve valid JSON at /.well-known/agent-card.json."
+          }
+        ]
+      }
+    },
+    {
+      "domain": "vercel.com",
+      "specs_passed": 1,
+      "llms_txt": {
+        "spec": "llms_txt",
+        "status": "pass",
+        "score": 100,
+        "issues": []
+      },
+      "tdmrep": {
+        "spec": "tdmrep",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/tdmrep.json found.",
+            "fix_hint": "Publish W3C TDMRep JSON array at /.well-known/tdmrep.json."
+          }
+        ]
+      },
+      "a2a_agent_card": {
+        "spec": "a2a_agent_card",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/agent-card.json found.",
+            "fix_hint": "Serve valid JSON at /.well-known/agent-card.json."
+          }
+        ]
+      }
+    },
+    {
+      "domain": "anthropic.com",
+      "specs_passed": 0,
+      "llms_txt": {
+        "spec": "llms_txt",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /llms.txt found.",
+            "fix_hint": "Add a Markdown /llms.txt index at site root."
+          }
+        ]
+      },
+      "tdmrep": {
+        "spec": "tdmrep",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/tdmrep.json found.",
+            "fix_hint": "Publish W3C TDMRep JSON array at /.well-known/tdmrep.json."
+          }
+        ]
+      },
+      "a2a_agent_card": {
+        "spec": "a2a_agent_card",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/agent-card.json found.",
+            "fix_hint": "Serve valid JSON at /.well-known/agent-card.json."
+          }
+        ]
+      }
+    },
+    {
+      "domain": "arxiv.org",
+      "specs_passed": 0,
+      "llms_txt": {
+        "spec": "llms_txt",
+        "status": "unreachable",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "UNREACHABLE",
+            "message": "Network error fetching /llms.txt.",
+            "fix_hint": "Verify HTTPS reachability."
+          }
+        ]
+      },
+      "tdmrep": {
+        "spec": "tdmrep",
+        "status": "unreachable",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "UNREACHABLE",
+            "message": "Network error fetching tdmrep.json.",
+            "fix_hint": "Verify HTTPS reachability."
+          }
+        ]
+      },
+      "a2a_agent_card": {
+        "spec": "a2a_agent_card",
+        "status": "unreachable",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "UNREACHABLE",
+            "message": "Network error fetching Agent Card.",
+            "fix_hint": "Ensure HTTPS endpoint is publicly reachable."
+          }
+        ]
+      }
+    },
+    {
+      "domain": "bbc.com",
+      "specs_passed": 0,
+      "llms_txt": {
+        "spec": "llms_txt",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /llms.txt found.",
+            "fix_hint": "Add a Markdown /llms.txt index at site root."
+          }
+        ]
+      },
+      "tdmrep": {
+        "spec": "tdmrep",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/tdmrep.json found.",
+            "fix_hint": "Publish W3C TDMRep JSON array at /.well-known/tdmrep.json."
+          }
+        ]
+      },
+      "a2a_agent_card": {
+        "spec": "a2a_agent_card",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/agent-card.json found.",
+            "fix_hint": "Serve valid JSON at /.well-known/agent-card.json."
+          }
+        ]
+      }
+    },
+    {
+      "domain": "developer.mozilla.org",
+      "specs_passed": 0,
+      "llms_txt": {
+        "spec": "llms_txt",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /llms.txt found.",
+            "fix_hint": "Add a Markdown /llms.txt index at site root."
+          }
+        ]
+      },
+      "tdmrep": {
+        "spec": "tdmrep",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/tdmrep.json found.",
+            "fix_hint": "Publish W3C TDMRep JSON array at /.well-known/tdmrep.json."
+          }
+        ]
+      },
+      "a2a_agent_card": {
+        "spec": "a2a_agent_card",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/agent-card.json found.",
+            "fix_hint": "Serve valid JSON at /.well-known/agent-card.json."
+          }
+        ]
+      }
+    },
+    {
+      "domain": "figma.com",
+      "specs_passed": 0,
+      "llms_txt": {
+        "spec": "llms_txt",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /llms.txt found.",
+            "fix_hint": "Add a Markdown /llms.txt index at site root."
+          }
+        ]
+      },
+      "tdmrep": {
+        "spec": "tdmrep",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/tdmrep.json found.",
+            "fix_hint": "Publish W3C TDMRep JSON array at /.well-known/tdmrep.json."
+          }
+        ]
+      },
+      "a2a_agent_card": {
+        "spec": "a2a_agent_card",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/agent-card.json found.",
+            "fix_hint": "Serve valid JSON at /.well-known/agent-card.json."
+          }
+        ]
+      }
+    },
+    {
+      "domain": "huggingface.co",
+      "specs_passed": 0,
+      "llms_txt": {
+        "spec": "llms_txt",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /llms.txt found.",
+            "fix_hint": "Add a Markdown /llms.txt index at site root."
+          }
+        ]
+      },
+      "tdmrep": {
+        "spec": "tdmrep",
+        "status": "fail",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "HTTP_ERROR",
+            "message": "Unexpected HTTP 401.",
+            "fix_hint": "Return HTTP 200 with JSON array."
+          }
+        ]
+      },
+      "a2a_agent_card": {
+        "spec": "a2a_agent_card",
+        "status": "fail",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "HTTP_ERROR",
+            "message": "Unexpected HTTP 401.",
+            "fix_hint": "Return HTTP 200 with application/json."
+          }
+        ]
+      }
+    },
+    {
+      "domain": "modelcontextprotocol.io",
+      "specs_passed": 0,
+      "llms_txt": {
+        "spec": "llms_txt",
+        "status": "unreachable",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "UNREACHABLE",
+            "message": "Network error fetching /llms.txt.",
+            "fix_hint": "Verify HTTPS reachability."
+          }
+        ]
+      },
+      "tdmrep": {
+        "spec": "tdmrep",
+        "status": "unreachable",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "UNREACHABLE",
+            "message": "Network error fetching tdmrep.json.",
+            "fix_hint": "Verify HTTPS reachability."
+          }
+        ]
+      },
+      "a2a_agent_card": {
+        "spec": "a2a_agent_card",
+        "status": "unreachable",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "UNREACHABLE",
+            "message": "Network error fetching Agent Card.",
+            "fix_hint": "Ensure HTTPS endpoint is publicly reachable."
+          }
+        ]
+      }
+    },
+    {
+      "domain": "notion.so",
+      "specs_passed": 0,
+      "llms_txt": {
+        "spec": "llms_txt",
+        "status": "unreachable",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "UNREACHABLE",
+            "message": "Network error fetching /llms.txt.",
+            "fix_hint": "Verify HTTPS reachability."
+          }
+        ]
+      },
+      "tdmrep": {
+        "spec": "tdmrep",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/tdmrep.json found.",
+            "fix_hint": "Publish W3C TDMRep JSON array at /.well-known/tdmrep.json."
+          }
+        ]
+      },
+      "a2a_agent_card": {
+        "spec": "a2a_agent_card",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/agent-card.json found.",
+            "fix_hint": "Serve valid JSON at /.well-known/agent-card.json."
+          }
+        ]
+      }
+    },
+    {
+      "domain": "npmjs.com",
+      "specs_passed": 0,
+      "llms_txt": {
+        "spec": "llms_txt",
+        "status": "fail",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "HTTP_ERROR",
+            "message": "Unexpected HTTP 403.",
+            "fix_hint": "Return HTTP 200 with text/plain or text/markdown."
+          }
+        ]
+      },
+      "tdmrep": {
+        "spec": "tdmrep",
+        "status": "fail",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "HTTP_ERROR",
+            "message": "Unexpected HTTP 403.",
+            "fix_hint": "Return HTTP 200 with JSON array."
+          }
+        ]
+      },
+      "a2a_agent_card": {
+        "spec": "a2a_agent_card",
+        "status": "fail",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "HTTP_ERROR",
+            "message": "Unexpected HTTP 403.",
+            "fix_hint": "Return HTTP 200 with application/json."
+          }
+        ]
+      }
+    },
+    {
+      "domain": "openai.com",
+      "specs_passed": 0,
+      "llms_txt": {
+        "spec": "llms_txt",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /llms.txt found.",
+            "fix_hint": "Add a Markdown /llms.txt index at site root."
+          }
+        ]
+      },
+      "tdmrep": {
+        "spec": "tdmrep",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/tdmrep.json found.",
+            "fix_hint": "Publish W3C TDMRep JSON array at /.well-known/tdmrep.json."
+          }
+        ]
+      },
+      "a2a_agent_card": {
+        "spec": "a2a_agent_card",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/agent-card.json found.",
+            "fix_hint": "Serve valid JSON at /.well-known/agent-card.json."
+          }
+        ]
+      }
+    },
+    {
+      "domain": "pypi.org",
+      "specs_passed": 0,
+      "llms_txt": {
+        "spec": "llms_txt",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /llms.txt found.",
+            "fix_hint": "Add a Markdown /llms.txt index at site root."
+          }
+        ]
+      },
+      "tdmrep": {
+        "spec": "tdmrep",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/tdmrep.json found.",
+            "fix_hint": "Publish W3C TDMRep JSON array at /.well-known/tdmrep.json."
+          }
+        ]
+      },
+      "a2a_agent_card": {
+        "spec": "a2a_agent_card",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/agent-card.json found.",
+            "fix_hint": "Serve valid JSON at /.well-known/agent-card.json."
+          }
+        ]
+      }
+    },
+    {
+      "domain": "reuters.com",
+      "specs_passed": 0,
+      "llms_txt": {
+        "spec": "llms_txt",
+        "status": "fail",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "HTTP_ERROR",
+            "message": "Unexpected HTTP 401.",
+            "fix_hint": "Return HTTP 200 with text/plain or text/markdown."
+          }
+        ]
+      },
+      "tdmrep": {
+        "spec": "tdmrep",
+        "status": "fail",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "HTTP_ERROR",
+            "message": "Unexpected HTTP 403.",
+            "fix_hint": "Return HTTP 200 with JSON array."
+          }
+        ]
+      },
+      "a2a_agent_card": {
+        "spec": "a2a_agent_card",
+        "status": "fail",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "HTTP_ERROR",
+            "message": "Unexpected HTTP 403.",
+            "fix_hint": "Return HTTP 200 with application/json."
+          }
+        ]
+      }
+    },
+    {
+      "domain": "stackoverflow.com",
+      "specs_passed": 0,
+      "llms_txt": {
+        "spec": "llms_txt",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /llms.txt found.",
+            "fix_hint": "Add a Markdown /llms.txt index at site root."
+          }
+        ]
+      },
+      "tdmrep": {
+        "spec": "tdmrep",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/tdmrep.json found.",
+            "fix_hint": "Publish W3C TDMRep JSON array at /.well-known/tdmrep.json."
+          }
+        ]
+      },
+      "a2a_agent_card": {
+        "spec": "a2a_agent_card",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/agent-card.json found.",
+            "fix_hint": "Serve valid JSON at /.well-known/agent-card.json."
+          }
+        ]
+      }
+    },
+    {
+      "domain": "techcrunch.com",
+      "specs_passed": 0,
+      "llms_txt": {
+        "spec": "llms_txt",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /llms.txt found.",
+            "fix_hint": "Add a Markdown /llms.txt index at site root."
+          }
+        ]
+      },
+      "tdmrep": {
+        "spec": "tdmrep",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/tdmrep.json found.",
+            "fix_hint": "Publish W3C TDMRep JSON array at /.well-known/tdmrep.json."
+          }
+        ]
+      },
+      "a2a_agent_card": {
+        "spec": "a2a_agent_card",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/agent-card.json found.",
+            "fix_hint": "Serve valid JSON at /.well-known/agent-card.json."
+          }
+        ]
+      }
+    },
+    {
+      "domain": "theguardian.com",
+      "specs_passed": 0,
+      "llms_txt": {
+        "spec": "llms_txt",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /llms.txt found.",
+            "fix_hint": "Add a Markdown /llms.txt index at site root."
+          }
+        ]
+      },
+      "tdmrep": {
+        "spec": "tdmrep",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/tdmrep.json found.",
+            "fix_hint": "Publish W3C TDMRep JSON array at /.well-known/tdmrep.json."
+          }
+        ]
+      },
+      "a2a_agent_card": {
+        "spec": "a2a_agent_card",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/agent-card.json found.",
+            "fix_hint": "Serve valid JSON at /.well-known/agent-card.json."
+          }
+        ]
+      }
+    },
+    {
+      "domain": "wired.com",
+      "specs_passed": 0,
+      "llms_txt": {
+        "spec": "llms_txt",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /llms.txt found.",
+            "fix_hint": "Add a Markdown /llms.txt index at site root."
+          }
+        ]
+      },
+      "tdmrep": {
+        "spec": "tdmrep",
+        "status": "fail",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "HTTP_ERROR",
+            "message": "Unexpected HTTP 403.",
+            "fix_hint": "Return HTTP 200 with JSON array."
+          }
+        ]
+      },
+      "a2a_agent_card": {
+        "spec": "a2a_agent_card",
+        "status": "fail",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "HTTP_ERROR",
+            "message": "Unexpected HTTP 403.",
+            "fix_hint": "Return HTTP 200 with application/json."
+          }
+        ]
+      }
+    }
+  ]
+}

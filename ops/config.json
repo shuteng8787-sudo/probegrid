@@ -1,0 +1,26 @@
+{
+  "project_name": "ProbeGrid",
+  "project_root": ".",
+  "schedule": {
+    "timezone": "Asia/Shanghai",
+    "start_time": "01:00",
+    "hard_stop_time": "02:15",
+    "enforce_window_range": ["00:45", "02:30"],
+    "max_total_runtime_seconds": 1200
+  },
+  "limits": {
+    "max_retries": 2,
+    "step_timeouts_seconds": {
+      "e1_collect": 180,
+      "e1_test": 60,
+      "e2_collect": 180,
+      "e2_test": 60,
+      "e3_collect": 180,
+      "e3_test": 60,
+      "e4_collect": 90,
+      "e4_test": 60,
+      "build_site": 60,
+      "publish_if_enabled": 120
+    }
+  }
+}

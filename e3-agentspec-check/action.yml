@@ -1,0 +1,19 @@
+name: "AgentSpec Conformance Check"
+description: "Validate local A2A agent-card.json, W3C tdmrep.json, llms.txt, or MCP server.json with zero external dependencies."
+inputs:
+  spec:
+    description: "Spec type: a2a | tdmrep | llms-txt | mcp-server-json"
+    required: true
+  file:
+    description: "Path to the file to validate"
+    required: true
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Run deterministic validator
+      shell: bash
+      run: python "${{ github.action_path }}/collector.py" --validate "${{ inputs.spec }}" --file "${{ inputs.file }}"
