@@ -24,18 +24,31 @@ class TestTechOracleBrier(unittest.TestCase):
         c2 = collector.generate_candidate_commitments("2026-12-23", now, d2, e2, e3, existing_ids)
         self.assertEqual(len(c2), 0)
 
-        resolved, cnt = collector.resolve_commitments(
+        resolved, cnt, deferred = collector.resolve_commitments(
             c1,
             "2027-03-01",
-            kev_cves={"CVE-2026-1111"},
-            claimed_pkgs=set(),
-            llms_domains={"example.com"},
+            cve_status_map={"CVE-2026-1111": True},
+            pkg_status_map={"pypi:ghost-ai-pkg": "unclaimed_vacant"},
+            domain_status_map={"example.com": "pass"},
         )
         self.assertEqual(cnt, 3)
+        self.assertEqual(deferred, 0)
         brier = collector.compute_brier_score([(r["probability"], r["resolved_outcome"]) for r in resolved])
         self.assertIsNotNone(brier)
         self.assertGreaterEqual(brier, 0.0)
         self.assertLessEqual(brier, 1.0)
+
+        # Fetch failures / dropped targets MUST stay unresolved (never scored as 0).
+        deferred_rows, cnt2, deferred2 = collector.resolve_commitments(
+            c1,
+            "2027-03-01",
+            cve_status_map={},
+            pkg_status_map={"pypi:ghost-ai-pkg": "fetch_error"},
+            domain_status_map={"example.com": "unreachable"},
+        )
+        self.assertEqual(cnt2, 0)
+        self.assertEqual(deferred2, 3)
+        self.assertTrue(all(r["resolved_outcome"] is None for r in deferred_rows))
 
 
 if __name__ == "__main__":

@@ -66,15 +66,20 @@ def _load_ledger(path: Path) -> list[dict[str, Any]]:
     return rows
 
 
+CLAIMED_PKG_STATES = {"suddenly_claimed_alert", "newly_registered_watch", "established_package", "active_unverified"}
+UNADOPTED_LLMS_STATES = {"missing", "fail", "partial"}
+
+
 def resolve_commitments(
     rows: list[dict[str, Any]],
     today_str: str,
-    kev_cves: set[str],
-    claimed_pkgs: set[str],
-    llms_domains: set[str],
-) -> tuple[list[dict[str, Any]], int]:
-    """Resolve due commitments objectively without altering original committed probability."""
+    cve_status_map: dict[str, bool],
+    pkg_status_map: dict[str, str],
+    domain_status_map: dict[str, str],
+) -> tuple[list[dict[str, Any]], int, int]:
+    """Resolve due commitments objectively; NEVER treat missing/fetch-error targets as outcome=0."""
     newly_resolved = 0
+    deferred = 0
     out: list[dict[str, Any]] = []
     for r in rows:
         item = dict(r)
@@ -85,20 +90,42 @@ def resolve_commitments(
             kind = item.get("category")
             target = str(item.get("target_key") or "")
             outcome: int | None = None
+            defer_reason: str | None = None
+
             if kind == "cve_to_kev":
-                outcome = 1 if target in kev_cves else 0
+                if target in cve_status_map:
+                    outcome = 1 if cve_status_map[target] else 0
+                else:
+                    defer_reason = "deferred_target_not_observed"
             elif kind == "slopsquat_claim":
-                outcome = 1 if target in claimed_pkgs else 0
+                st = pkg_status_map.get(target)
+                if st in CLAIMED_PKG_STATES:
+                    outcome = 1
+                elif st == "unclaimed_vacant":
+                    outcome = 0
+                else:
+                    defer_reason = "deferred_fetch_error_or_missing"
             elif kind == "llms_txt_adoption":
-                outcome = 1 if target in llms_domains else 0
+                st = domain_status_map.get(target)
+                if st == "pass":
+                    outcome = 1
+                elif st in UNADOPTED_LLMS_STATES:
+                    outcome = 0
+                else:
+                    defer_reason = "deferred_unreachable_or_missing"
+
             if outcome is not None:
                 p = float(item["probability"])
                 item["resolved_outcome"] = outcome
                 item["resolved_at"] = today_str
+                item["resolution_status"] = "resolved"
                 item["brier_error"] = round((p - outcome) ** 2, 6)
                 newly_resolved += 1
+            elif defer_reason:
+                item["resolution_status"] = defer_reason
+                deferred += 1
         out.append(item)
-    return out, newly_resolved
+    return out, newly_resolved, deferred
 
 
 def generate_candidate_commitments(
@@ -278,20 +305,24 @@ def main() -> int:
     e2_data = _load_json(BASE_DIR.parent / "e2-slopshield" / "data" / "slopshield_latest.json")
     e3_data = _load_json(BASE_DIR.parent / "e3-agentspec-check" / "data" / "conformance_latest.json")
 
-    kev_cves = {str(a["cve"]) for a in (d2_data.get("advisories") or []) if a.get("cve") and a.get("in_cisa_kev")}
-    claimed_pkgs = {
-        f"{p.get('ecosystem')}:{p.get('package')}"
+    cve_status_map: dict[str, bool] = {}
+    for a in (d2_data.get("advisories") or []):
+        if a.get("cve"):
+            cid = str(a["cve"])
+            cve_status_map[cid] = cve_status_map.get(cid, False) or bool(a.get("in_cisa_kev"))
+    pkg_status_map = {
+        f"{p.get('ecosystem')}:{p.get('package')}": str(p.get("status") or "")
         for p in (e2_data.get("packages") or [])
-        if p.get("status") not in ("unclaimed_vacant", "fetch_error")
+        if p.get("package")
     }
-    llms_domains = {
-        str(d.get("domain"))
+    domain_status_map = {
+        str(d.get("domain")): str((d.get("llms_txt") or {}).get("status") or "")
         for d in (e3_data.get("domains") or [])
-        if (d.get("llms_txt") or {}).get("status") == "pass"
+        if d.get("domain")
     }
 
     rows = _load_ledger(LEDGER_FILE)
-    rows, newly_resolved = resolve_commitments(rows, date_str, kev_cves, claimed_pkgs, llms_domains)
+    rows, newly_resolved, deferred_cnt = resolve_commitments(rows, date_str, cve_status_map, pkg_status_map, domain_status_map)
     existing_ids = {str(r.get("commit_id") or "") for r in rows}
     new_rows = generate_candidate_commitments(date_str, now_utc, d2_data, e2_data, e3_data, existing_ids)
     all_rows = (rows + new_rows)[-MAX_LEDGER_ROWS:]
@@ -309,6 +340,7 @@ def main() -> int:
         "open_count": len(open_rows),
         "resolved_count": len(resolved),
         "newly_resolved": newly_resolved,
+        "deferred_unresolvable_count": deferred_cnt,
         "rolling_brier_score": brier,
     }
     payload = {
