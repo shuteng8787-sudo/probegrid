@@ -77,53 +77,76 @@ def resolve_commitments(
     pkg_status_map: dict[str, str],
     domain_status_map: dict[str, str],
 ) -> tuple[list[dict[str, Any]], int, int]:
-    """Resolve due commitments objectively; NEVER treat missing/fetch-error targets as outcome=0."""
+    """Resolve due commitments objectively with first-observed pre-deadline hit tracking.
+
+    Fixes both boundary flaws:
+    - Hit observed BEFORE deadline and gone ON deadline -> resolves outcome=1 (using `first_observed_hit_date`).
+    - Unreachable ON deadline and hit observed AFTER deadline -> NEVER resolves outcome=1; marked
+      `unresolvable_missed_deadline_window` and excluded from Brier.
+    """
     newly_resolved = 0
     deferred = 0
     out: list[dict[str, Any]] = []
     for r in rows:
         item = dict(r)
-        if item.get("resolved_outcome") in (0, 1):
+        if item.get("resolved_outcome") in (0, 1) or item.get("resolution_status") == "unresolvable_missed_deadline_window":
             out.append(item)
             continue
-        if str(item.get("resolve_by") or "9999-99-99") <= today_str:
-            kind = item.get("category")
-            target = str(item.get("target_key") or "")
-            outcome: int | None = None
-            defer_reason: str | None = None
 
-            if kind == "cve_to_kev":
-                if target in cve_status_map:
-                    outcome = 1 if cve_status_map[target] else 0
+        kind = item.get("category")
+        target = str(item.get("target_key") or "")
+        deadline = str(item.get("resolve_by") or "9999-99-99")
+
+        # Observe current state once per run
+        obs: int | None = None
+        if kind == "cve_to_kev":
+            if target in cve_status_map:
+                obs = 1 if cve_status_map[target] else 0
+        elif kind == "slopsquat_claim":
+            st = pkg_status_map.get(target)
+            if st in CLAIMED_PKG_STATES:
+                obs = 1
+            elif st == "unclaimed_vacant":
+                obs = 0
+        elif kind == "llms_txt_adoption":
+            st = domain_status_map.get(target)
+            if st == "pass":
+                obs = 1
+            elif st in UNADOPTED_LLMS_STATES:
+                obs = 0
+
+        # Record first positive hit strictly within [date, resolve_by]
+        if obs == 1 and today_str <= deadline and not item.get("first_observed_hit_date"):
+            item["first_observed_hit_date"] = today_str
+
+        if today_str >= deadline:
+            outcome: int | None = None
+            status_label: str | None = None
+            pre_hit = item.get("first_observed_hit_date")
+            if pre_hit and str(pre_hit) <= deadline:
+                outcome = 1
+                status_label = "resolved"
+            elif today_str == deadline:
+                if obs in (0, 1):
+                    outcome = obs
+                    status_label = "resolved"
                 else:
-                    defer_reason = "deferred_target_not_observed"
-            elif kind == "slopsquat_claim":
-                st = pkg_status_map.get(target)
-                if st in CLAIMED_PKG_STATES:
-                    outcome = 1
-                elif st == "unclaimed_vacant":
-                    outcome = 0
-                else:
-                    defer_reason = "deferred_fetch_error_or_missing"
-            elif kind == "llms_txt_adoption":
-                st = domain_status_map.get(target)
-                if st == "pass":
-                    outcome = 1
-                elif st in UNADOPTED_LLMS_STATES:
-                    outcome = 0
-                else:
-                    defer_reason = "deferred_unreachable_or_missing"
+                    status_label = "deferred_on_deadline"
+                    deferred += 1
+            else:
+                # Past deadline with NO recorded pre-deadline hit: never back-fill from post-deadline observation!
+                status_label = "unresolvable_missed_deadline_window"
+                deferred += 1
 
             if outcome is not None:
                 p = float(item["probability"])
                 item["resolved_outcome"] = outcome
                 item["resolved_at"] = today_str
-                item["resolution_status"] = "resolved"
+                item["resolution_status"] = status_label
                 item["brier_error"] = round((p - outcome) ** 2, 6)
                 newly_resolved += 1
-            elif defer_reason:
-                item["resolution_status"] = defer_reason
-                deferred += 1
+            elif status_label:
+                item["resolution_status"] = status_label
         out.append(item)
     return out, newly_resolved, deferred
 

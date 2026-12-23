@@ -43,17 +43,13 @@ def _hm(s: str) -> int:
     return int(h) * 60 + int(m)
 
 
-def check_deadline(start_mono: float, cfg: dict[str, Any], enforce_window: bool) -> str | None:
-    sched = cfg.get("schedule", {})
-    if (time.monotonic() - start_mono) >= int(sched.get("max_total_runtime_seconds", 1200)):
-        return "STOPPED_BY_MAX_RUNTIME"
-    if enforce_window:
-        now = datetime.now()
-        cur = now.hour * 60 + now.minute
-        win = sched.get("enforce_window_range", ["00:45", "03:30"])
-        if _hm(win[0]) <= cur <= _hm(win[1]) and cur >= _hm(sched.get("hard_stop_time", "03:15")):
-            return "STOPPED_BY_0315_DEADLINE"
-    return None
+sys.path.insert(0, str(ROOT_DIR.parent / "ops"))
+import pipeline_guard as pg  # noqa: E402
+
+
+def check_deadline(start_mono: float, cfg: dict[str, Any], enforce_window: bool, now_dt: datetime | None = None) -> str | None:
+    reason, _ = pg.check_deadline_remaining(start_mono, cfg, enforce_window, now_dt=now_dt)
+    return reason
 
 
 def run_step(name: str, cmd: list[str], timeout_sec: int, max_retries: int, cwd: Path, env: dict[str, str]) -> dict[str, Any]:
@@ -112,15 +108,11 @@ def main() -> int:
     started_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     date_str = datetime.now().strftime("%Y-%m-%d")
 
-    results: list[dict[str, Any]] = []
-    stop_reason: str | None = None
-    for name, cmd, cwd, retries in plan:
-        reason = check_deadline(t_start, cfg, args.enforce_window)
-        if reason:
-            stop_reason = reason
-            results.append({"name": name, "ok": False, "skipped": True, "reason": reason, "attempts": 0, "duration_sec": 0.0})
-            continue
-        results.append(run_step(name, cmd, int(timeouts.get(name, 180)), retries, cwd, step_env))
+    run_mode = pg.compute_run_mode(args.enforce_window)
+    results, stop_reason, batch_id = pg.execute_gated_plan(
+        plan, timeouts, cfg, args.enforce_window, step_env, repo_root=ROOT_DIR
+    )
+    publish_state = pg.extract_publish_state(results)
 
     finished_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     total_sec = round(time.monotonic() - t_start, 2)
@@ -133,6 +125,9 @@ def main() -> int:
     status = stop_reason if stop_reason else ("OK" if all_ok else "PARTIAL_OR_FAILED")
     row = {
         "date": date_str,
+        "batch_id": batch_id,
+        "run_mode": run_mode,
+        "publish_state": publish_state,
         "started_at": started_at,
         "finished_at": finished_at,
         "duration_sec": total_sec,
