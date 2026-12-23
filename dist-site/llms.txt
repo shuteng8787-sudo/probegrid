@@ -6,4 +6,4 @@
 - [E1 LiveProbe](https://shuteng8787-sudo.github.io/probegrid/e1/): 40 remote MCP servers (`https://shuteng8787-sudo.github.io/probegrid/e1/data/liveprobe_latest.json`)
 - [E2 SlopShield](https://shuteng8787-sudo.github.io/probegrid/e2/): 50 watched PyPI/npm packages (`https://shuteng8787-sudo.github.io/probegrid/e2/data/slopshield_latest.json`)
 - [E3 AgentSpec Check](https://shuteng8787-sudo.github.io/probegrid/e3/): 30 domains (`https://shuteng8787-sudo.github.io/probegrid/e3/data/conformance_latest.json`)
-- [E4 TechOracle Brier](https://shuteng8787-sudo.github.io/probegrid/e4/): 47 immutable commitments (`https://shuteng8787-sudo.github.io/probegrid/e4/data/techoracle_latest.json`)
+- [E4 TechOracle Brier](https://shuteng8787-sudo.github.io/probegrid/e4/): 53 immutable commitments (`https://shuteng8787-sudo.github.io/probegrid/e4/data/techoracle_latest.json`)

@@ -1,15 +1,87 @@
 {
-  "generated_at": "2026-12-23T11:45:16Z",
+  "generated_at": "2026-12-23T17:05:31Z",
   "summary": {
-    "ledger_total": 47,
-    "new_commitments": 12,
-    "open_count": 47,
+    "ledger_total": 53,
+    "new_commitments": 6,
+    "open_count": 53,
     "resolved_count": 0,
     "newly_resolved": 0,
     "deferred_unresolvable_count": 0,
     "rolling_brier_score": null
   },
   "active_commitments": [
+    {
+      "commit_id": "slopsquat_claim:pypi:anthropic-tool-validator:2026-12",
+      "date": "2026-12-23",
+      "category": "slopsquat_claim",
+      "target_key": "pypi:anthropic-tool-validator",
+      "question": "Will vacant package pypi:anthropic-tool-validator be registered on its registry by 2027-01-22?",
+      "probability": 0.08,
+      "resolve_by": "2027-01-22",
+      "rationale": "Base-rate prior for vacant AI-hallucination-prone package registration within 30d.",
+      "commitment_sha256": "cfaa3aabe8d73780406f97e4",
+      "resolved_outcome": null
+    },
+    {
+      "commit_id": "slopsquat_claim:pypi:agent-sandbox-runner:2026-12",
+      "date": "2026-12-23",
+      "category": "slopsquat_claim",
+      "target_key": "pypi:agent-sandbox-runner",
+      "question": "Will vacant package pypi:agent-sandbox-runner be registered on its registry by 2027-01-22?",
+      "probability": 0.08,
+      "resolve_by": "2027-01-22",
+      "rationale": "Base-rate prior for vacant AI-hallucination-prone package registration within 30d.",
+      "commitment_sha256": "7e629ddb89df061a97e73197",
+      "resolved_outcome": null
+    },
+    {
+      "commit_id": "slopsquat_claim:npm:zod-openapi-sync:2026-12",
+      "date": "2026-12-23",
+      "category": "slopsquat_claim",
+      "target_key": "npm:zod-openapi-sync",
+      "question": "Will vacant package npm:zod-openapi-sync be registered on its registry by 2027-01-22?",
+      "probability": 0.08,
+      "resolve_by": "2027-01-22",
+      "rationale": "Base-rate prior for vacant AI-hallucination-prone package registration within 30d.",
+      "commitment_sha256": "1ea2d9fb988048cd26bff2d1",
+      "resolved_outcome": null
+    },
+    {
+      "commit_id": "slopsquat_claim:npm:vite-llms-plugin:2026-12",
+      "date": "2026-12-23",
+      "category": "slopsquat_claim",
+      "target_key": "npm:vite-llms-plugin",
+      "question": "Will vacant package npm:vite-llms-plugin be registered on its registry by 2027-01-22?",
+      "probability": 0.08,
+      "resolve_by": "2027-01-22",
+      "rationale": "Base-rate prior for vacant AI-hallucination-prone package registration within 30d.",
+      "commitment_sha256": "389f71a074d12ffe593743a0",
+      "resolved_outcome": null
+    },
+    {
+      "commit_id": "slopsquat_claim:npm:vercel-ai-cost-guard:2026-12",
+      "date": "2026-12-23",
+      "category": "slopsquat_claim",
+      "target_key": "npm:vercel-ai-cost-guard",
+      "question": "Will vacant package npm:vercel-ai-cost-guard be registered on its registry by 2027-01-22?",
+      "probability": 0.08,
+      "resolve_by": "2027-01-22",
+      "rationale": "Base-rate prior for vacant AI-hallucination-prone package registration within 30d.",
+      "commitment_sha256": "bd9b1affa9e9d9b39c00ec4a",
+      "resolved_outcome": null
+    },
+    {
+      "commit_id": "slopsquat_claim:npm:tdmrep-json-checker:2026-12",
+      "date": "2026-12-23",
+      "category": "slopsquat_claim",
+      "target_key": "npm:tdmrep-json-checker",
+      "question": "Will vacant package npm:tdmrep-json-checker be registered on its registry by 2027-01-22?",
+      "probability": 0.08,
+      "resolve_by": "2027-01-22",
+      "rationale": "Base-rate prior for vacant AI-hallucination-prone package registration within 30d.",
+      "commitment_sha256": "c5f7bc7ba2a4fb10880af14d",
+      "resolved_outcome": null
+    },
     {
       "commit_id": "slopsquat_claim:npm:tailwind-theme-auditor:2026-12",
       "date": "2026-12-23",
