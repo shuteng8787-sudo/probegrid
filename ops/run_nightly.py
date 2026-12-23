@@ -1,4 +1,4 @@
-"""ProbeGrid Plan E Nightly Pipeline Orchestrator (01:00-02:15 hard-stop)."""
+"""ProbeGrid (05 · #14–#17) Nightly Pipeline Orchestrator (01:00-03:15 hard-stop)."""
 
 from __future__ import annotations
 
@@ -50,9 +50,9 @@ def check_deadline(start_mono: float, cfg: dict[str, Any], enforce_window: bool)
     if enforce_window:
         now = datetime.now()
         cur = now.hour * 60 + now.minute
-        win = sched.get("enforce_window_range", ["00:45", "02:30"])
-        if _hm(win[0]) <= cur <= _hm(win[1]) and cur >= _hm(sched.get("hard_stop_time", "02:15")):
-            return "STOPPED_BY_0215_DEADLINE"
+        win = sched.get("enforce_window_range", ["00:45", "03:30"])
+        if _hm(win[0]) <= cur <= _hm(win[1]) and cur >= _hm(sched.get("hard_stop_time", "03:15")):
+            return "STOPPED_BY_0315_DEADLINE"
     return None
 
 
@@ -155,7 +155,7 @@ def main() -> int:
         f.write(json.dumps(row, ensure_ascii=False) + "\n")
 
     lines = [
-        f"# ProbeGrid（Plan E）夜间运行日报（{date_str}）",
+        f"# ProbeGrid（05 · #14–#17）夜间运行日报（{date_str}）",
         "",
         f"- **运行状态**：`{status}`（耗时 `{total_sec}s`，`{row['steps_ok']} / {row['steps_total']}` PASS）",
         "",

@@ -1,4 +1,4 @@
-"""ProbeGrid Plan E Weekly Audit summary."""
+"""ProbeGrid (05 · #14–#17) Weekly Audit summary."""
 
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ def main() -> int:
     today_str = datetime.now().strftime("%Y-%m-%d")
     ok_cnt = sum(1 for r in recent if r.get("status") == "OK")
     out = [
-        f"# ProbeGrid（Plan E）周度复盘（{today_str}）",
+        f"# ProbeGrid（05 · #14–#17）周度复盘（{today_str}）",
         "",
         f"- 近 7 次运行成功：`{ok_cnt} / {len(recent)}`",
     ]

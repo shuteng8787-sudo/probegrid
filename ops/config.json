@@ -4,8 +4,8 @@
   "schedule": {
     "timezone": "Asia/Shanghai",
     "start_time": "01:00",
-    "hard_stop_time": "02:15",
-    "enforce_window_range": ["00:45", "02:30"],
+    "hard_stop_time": "03:15",
+    "enforce_window_range": ["00:45", "03:30"],
     "max_total_runtime_seconds": 1200
   },
   "limits": {

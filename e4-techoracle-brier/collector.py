@@ -301,7 +301,7 @@ def main() -> int:
     now_utc = datetime.now(timezone.utc)
     date_str = now_utc.strftime("%Y-%m-%d")
 
-    d2_data = _load_json(CMD_ROOT / "PlanD-SentinelLedger" / "d2-exploit-pulse" / "data" / "exploits_latest.json")
+    d2_data = _load_json(CMD_ROOT / "04-SentinelLedger" / "d2-exploit-pulse" / "data" / "exploits_latest.json")
     e2_data = _load_json(BASE_DIR.parent / "e2-slopshield" / "data" / "slopshield_latest.json")
     e3_data = _load_json(BASE_DIR.parent / "e3-agentspec-check" / "data" / "conformance_latest.json")
 
