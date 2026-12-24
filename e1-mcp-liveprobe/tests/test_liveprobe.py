@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import sys
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -42,6 +43,16 @@ class TestLiveProbe(unittest.TestCase):
         })
         self.assertIn("LiveProbe", html_doc)
         self.assertIn("live_handshake_ok", html_doc)
+
+    def test_shanghai_date_str_crosses_midnight_before_utc(self) -> None:
+        self.assertEqual(
+            collector.shanghai_date_str(datetime(2026, 12, 23, 17, 5, tzinfo=timezone.utc)),
+            "2026-12-24",
+        )
+        self.assertEqual(
+            collector.shanghai_date_str(datetime(2026, 12, 23, 15, 55, tzinfo=timezone.utc)),
+            "2026-12-23",
+        )
 
 
 if __name__ == "__main__":

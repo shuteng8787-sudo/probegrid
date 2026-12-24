@@ -15,7 +15,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -27,6 +27,15 @@ DATA_DIR = BASE_DIR / "data"
 PUBLIC_DIR = BASE_DIR / "public"
 LATEST_FILE = DATA_DIR / "liveprobe_latest.json"
 HISTORY_FILE = DATA_DIR / "uptime_history.json"
+SHANGHAI_TZ = timezone(timedelta(hours=8))
+
+
+def shanghai_date_str(now_dt: datetime | None = None) -> str:
+    """Return YYYY-MM-DD in Asia/Shanghai (UTC+8) so 01:00 CST runs never overwrite yesterday."""
+    ref = now_dt or datetime.now(timezone.utc)
+    if ref.tzinfo is None:
+        ref = ref.replace(tzinfo=timezone.utc)
+    return ref.astimezone(SHANGHAI_TZ).strftime("%Y-%m-%d")
 
 MAX_ENDPOINTS = 40
 MAX_HISTORY_DAYS = 90
@@ -267,7 +276,7 @@ def main() -> int:
     PUBLIC_DIR.mkdir(parents=True, exist_ok=True)
     opener = _make_opener()
     now_utc = datetime.now(timezone.utc)
-    date_str = now_utc.strftime("%Y-%m-%d")
+    date_str = shanghai_date_str(now_utc)
 
     endpoints = fetch_remote_endpoints(opener, max_servers=300, limit=MAX_ENDPOINTS)
     results: list[dict[str, Any]] = []

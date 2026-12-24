@@ -27,6 +27,7 @@ LEDGER_FILE = DATA_DIR / "calibration_ledger.jsonl"
 LATEST_FILE = DATA_DIR / "techoracle_latest.json"
 
 MAX_LEDGER_ROWS = 2000
+SHANGHAI_TZ = timezone(timedelta(hours=8))
 
 
 def compute_brier_score(pairs: list[tuple[float, int]]) -> float | None:
@@ -322,7 +323,7 @@ def main() -> int:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     PUBLIC_DIR.mkdir(parents=True, exist_ok=True)
     now_utc = datetime.now(timezone.utc)
-    date_str = now_utc.strftime("%Y-%m-%d")
+    date_str = now_utc.astimezone(SHANGHAI_TZ).strftime("%Y-%m-%d")
 
     d2_data = _load_json(CMD_ROOT / "04-SentinelLedger" / "d2-exploit-pulse" / "data" / "exploits_latest.json")
     e2_data = _load_json(BASE_DIR.parent / "e2-slopshield" / "data" / "slopshield_latest.json")
