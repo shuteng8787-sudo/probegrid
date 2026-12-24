@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-24T09:37:24Z",
+  "generated_at": "2026-12-24T17:06:29Z",
   "summary": {
     "domains_scanned": 50,
     "llms_pass": 24,
-    "llms_partial": 1,
+    "llms_partial": 2,
     "tdmrep_pass": 0,
     "a2a_pass": 1
   },
@@ -59,13 +59,13 @@
       },
       "a2a_agent_card": {
         "spec": "a2a_agent_card",
-        "status": "fail",
+        "status": "missing",
         "score": 0,
         "issues": [
           {
-            "rule_id": "HTTP_ERROR",
-            "message": "Unexpected HTTP 403.",
-            "fix_hint": "Return HTTP 200 with application/json."
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/agent-card.json found.",
+            "fix_hint": "Serve valid JSON at /.well-known/agent-card.json."
           }
         ]
       }
@@ -1315,37 +1315,37 @@
       "specs_passed": 0,
       "llms_txt": {
         "spec": "llms_txt",
-        "status": "unreachable",
-        "score": 0,
+        "status": "partial",
+        "score": 65,
         "issues": [
           {
-            "rule_id": "UNREACHABLE",
-            "message": "Network error fetching /llms.txt.",
-            "fix_hint": "Verify HTTPS reachability."
+            "rule_id": "MISSING_H1",
+            "message": "Missing `# Title` H1 header.",
+            "fix_hint": "Start /llms.txt with `# Project Name`."
           }
         ]
       },
       "tdmrep": {
         "spec": "tdmrep",
-        "status": "unreachable",
+        "status": "missing",
         "score": 0,
         "issues": [
           {
-            "rule_id": "UNREACHABLE",
-            "message": "Network error fetching tdmrep.json.",
-            "fix_hint": "Verify HTTPS reachability."
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/tdmrep.json found.",
+            "fix_hint": "Publish W3C TDMRep JSON array at /.well-known/tdmrep.json."
           }
         ]
       },
       "a2a_agent_card": {
         "spec": "a2a_agent_card",
-        "status": "unreachable",
+        "status": "missing",
         "score": 0,
         "issues": [
           {
-            "rule_id": "UNREACHABLE",
-            "message": "Network error fetching Agent Card.",
-            "fix_hint": "Ensure HTTPS endpoint is publicly reachable."
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/agent-card.json found.",
+            "fix_hint": "Serve valid JSON at /.well-known/agent-card.json."
           }
         ]
       }
@@ -1675,37 +1675,37 @@
       "specs_passed": 0,
       "llms_txt": {
         "spec": "llms_txt",
-        "status": "fail",
+        "status": "missing",
         "score": 0,
         "issues": [
           {
-            "rule_id": "HTTP_ERROR",
-            "message": "Unexpected HTTP 429.",
-            "fix_hint": "Return HTTP 200 with text/plain or text/markdown."
+            "rule_id": "NOT_FOUND",
+            "message": "No /llms.txt found.",
+            "fix_hint": "Add a Markdown /llms.txt index at site root."
           }
         ]
       },
       "tdmrep": {
         "spec": "tdmrep",
-        "status": "fail",
+        "status": "missing",
         "score": 0,
         "issues": [
           {
-            "rule_id": "HTTP_ERROR",
-            "message": "Unexpected HTTP 429.",
-            "fix_hint": "Return HTTP 200 with JSON array."
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/tdmrep.json found.",
+            "fix_hint": "Publish W3C TDMRep JSON array at /.well-known/tdmrep.json."
           }
         ]
       },
       "a2a_agent_card": {
         "spec": "a2a_agent_card",
-        "status": "fail",
+        "status": "missing",
         "score": 0,
         "issues": [
           {
-            "rule_id": "HTTP_ERROR",
-            "message": "Unexpected HTTP 429.",
-            "fix_hint": "Return HTTP 200 with application/json."
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/agent-card.json found.",
+            "fix_hint": "Serve valid JSON at /.well-known/agent-card.json."
           }
         ]
       }

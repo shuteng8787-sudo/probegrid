@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T00:02:43Z",
+  "generated_at": "2026-12-24T17:05:07Z",
   "summary": {
     "packages_watched": 50,
     "suddenly_claimed_alert": 0,
@@ -15,7 +15,7 @@
       "package": "mcp-auth-proxy",
       "http_status": 200,
       "status": "newly_registered_watch",
-      "age_days": 646,
+      "age_days": 647,
       "releases_count": 1,
       "has_repo": false
     },
@@ -24,7 +24,7 @@
       "package": "mcp-schema-lint",
       "http_status": 200,
       "status": "newly_registered_watch",
-      "age_days": 276,
+      "age_days": 277,
       "releases_count": 2,
       "has_repo": false
     },
