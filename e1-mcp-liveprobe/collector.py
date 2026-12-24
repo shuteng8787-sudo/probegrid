@@ -60,6 +60,10 @@ def _make_opener() -> urllib.request.OpenerDirector:
     return urllib.request.build_opener()
 
 
+def _make_direct_opener() -> urllib.request.OpenerDirector:
+    return urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+
 def classify_probe_response(
     status: int | None,
     content_type: str,
@@ -167,31 +171,39 @@ def probe_endpoint(opener: urllib.request.OpenerDirector, ep: dict[str, str]) ->
     content_type = ""
     body = ""
     err_msg = ""
-    req = urllib.request.Request(
-        ep["url"],
-        data=INIT_PAYLOAD,
-        headers={
-            "Content-Type": "application/json",
-            "Accept": "application/json, text/event-stream",
-            "User-Agent": "ProbeGrid-LiveProbe/0.1",
-        },
-        method="POST",
-    )
-    try:
-        with opener.open(req, timeout=PROBE_TIMEOUT_SEC) as resp:
-            status = getattr(resp, "status", 200)
-            content_type = str(resp.headers.get("Content-Type") or "")
-            body = resp.read(8192).decode("utf-8", errors="replace")
-    except urllib.error.HTTPError as e:
-        status = e.code
-        content_type = str((e.headers or {}).get("Content-Type") or "")
+    def _build_req() -> urllib.request.Request:
+        return urllib.request.Request(
+            ep["url"],
+            data=INIT_PAYLOAD,
+            headers={
+                "Content-Type": "application/json",
+                "Accept": "application/json, text/event-stream",
+                "User-Agent": "ProbeGrid-LiveProbe/0.1",
+            },
+            method="POST",
+        )
+
+    has_proxy = bool(os.environ.get("HTTPS_PROXY") or os.environ.get("HTTP_PROXY"))
+    openers = [opener, _make_direct_opener()] if has_proxy else [opener]
+    for op in openers:
         try:
-            body = e.read(2048).decode("utf-8", errors="replace")
-        except Exception:
-            body = ""
-        err_msg = f"HTTP {e.code}"
-    except Exception as exc:
-        err_msg = str(exc)[:120]
+            with op.open(_build_req(), timeout=PROBE_TIMEOUT_SEC) as resp:
+                status = getattr(resp, "status", 200)
+                content_type = str(resp.headers.get("Content-Type") or "")
+                body = resp.read(8192).decode("utf-8", errors="replace")
+                err_msg = ""
+                break
+        except urllib.error.HTTPError as e:
+            status = e.code
+            content_type = str((e.headers or {}).get("Content-Type") or "")
+            try:
+                body = e.read(2048).decode("utf-8", errors="replace")
+            except Exception:
+                body = ""
+            err_msg = f"HTTP {e.code}"
+            break
+        except Exception as exc:
+            err_msg = str(exc)[:120]
 
     latency_ms = int(round((time.monotonic() - t0) * 1000))
     state = classify_probe_response(status, content_type, body, err_msg)

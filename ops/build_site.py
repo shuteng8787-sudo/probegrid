@@ -44,9 +44,31 @@ def _copy_track(track_dir: str, out_slug: str) -> dict[str, Any]:
     if badges_src.exists():
         badges_dst = dst / "badges"
         badges_dst.mkdir(parents=True, exist_ok=True)
-        for p in badges_src.glob("*.svg"):
+        for p in list(badges_src.glob("*.svg")) + list(badges_src.glob("*.json")):
             shutil.copy2(p, badges_dst / p.name)
     return {"track": out_slug, "has_html": pub_html.exists()}
+
+
+def _build_mcp_telemetry_index_md(e1_full: dict[str, Any], built_at: str) -> str:
+    """Neutral open-source MCP live telemetry index (strictly Layer-1, no endorsement/verified claims)."""
+    eps = e1_full.get("endpoints") if isinstance(e1_full.get("endpoints"), list) else []
+    s = e1_full.get("summary") if isinstance(e1_full.get("summary"), dict) else {}
+    lines = [
+        "# MCP Live Telemetry Index (ProbeGrid E1)",
+        "",
+        f"> Last updated: `{built_at}` · Probed: **{s.get('probed_count', 0)}** · Handshake OK: **{s.get('live_handshake_ok', 0)}** · Auth-Gated Live: **{s.get('auth_gated_live', 0)}**",
+        "> **Disclaimer**: Independent Layer-1 open-data sandbox. Objective HTTP/JSON-RPC handshake telemetry only — **not security certification, endorsement, or legal advice.**",
+        "",
+        "| Server | Transport | State | HTTP | Latency | Uptime | Endpoint |",
+        "| :--- | :--- | :--- | :---: | :---: | :---: | :--- |",
+    ]
+    for r in eps:
+        up = f"{r['uptime_pct']:.1f}%" if r.get("uptime_pct") is not None else "n/a"
+        code = str(r.get("http_status") or "-")
+        lines.append(
+            f"| `{r.get('name', '')}` | `{r.get('transport', '')}` | `{r.get('state', '')}` | {code} | {r.get('latency_ms', 0)}ms | {up} | `{r.get('url', '')}` |"
+        )
+    return "\n".join(lines) + "\n"
 
 
 def build_all() -> dict[str, Any]:
@@ -61,7 +83,8 @@ def build_all() -> dict[str, Any]:
         _copy_track("e3-agentspec-check", "e3"),
         _copy_track("e4-techoracle-brier", "e4"),
     ]
-    e1 = _read_json("e1-mcp-liveprobe/data/liveprobe_latest.json").get("summary", {})
+    e1_full = _read_json("e1-mcp-liveprobe/data/liveprobe_latest.json")
+    e1 = e1_full.get("summary", {})
     e2 = _read_json("e2-slopshield/data/slopshield_latest.json").get("summary", {})
     e3 = _read_json("e3-agentspec-check/data/conformance_latest.json").get("summary", {})
     e4 = _read_json("e4-techoracle-brier/data/techoracle_latest.json").get("summary", {})
@@ -69,6 +92,7 @@ def build_all() -> dict[str, Any]:
     built_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     base_url = "https://shuteng8787-sudo.github.io/probegrid"
+    (DIST_DIR / "mcp-live-telemetry-index.md").write_text(_build_mcp_telemetry_index_md(e1_full, built_at), encoding="utf-8")
 
     html_doc = f"""<!doctype html>
 <html lang="en">
@@ -156,7 +180,9 @@ def build_all() -> dict[str, Any]:
         f"- [E1 LiveProbe]({base_url}/e1/): {e1.get('probed_count', 0)} remote MCP servers (`{base_url}/e1/data/liveprobe_latest.json`)\n"
         f"- [E2 SlopShield]({base_url}/e2/): {e2.get('packages_watched', 0)} watched PyPI/npm packages (`{base_url}/e2/data/slopshield_latest.json`)\n"
         f"- [E3 AgentSpec Check]({base_url}/e3/): {e3.get('domains_scanned', 0)} domains (`{base_url}/e3/data/conformance_latest.json`)\n"
-        f"- [E4 TechOracle Brier]({base_url}/e4/): {e4.get('ledger_total', 0)} immutable commitments (`{base_url}/e4/data/techoracle_latest.json`)\n",
+        f"- [E4 TechOracle Brier]({base_url}/e4/): {e4.get('ledger_total', 0)} immutable commitments (`{base_url}/e4/data/techoracle_latest.json`)\n"
+        f"- [MCP Live Telemetry Index (Markdown)]({base_url}/mcp-live-telemetry-index.md): Neutral daily handshake table (objective telemetry only)\n"
+        f"- Static Shields.io Badge Endpoints: `{base_url}/e3/badges/<domain-slug>.json`\n",
         encoding="utf-8",
     )
     urls = ["/", "/e1/", "/e2/", "/e3/", "/e4/"]

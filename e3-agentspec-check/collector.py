@@ -33,6 +33,10 @@ DOMAINS = [
     "apify.com", "shopify.com", "cloudflare.com", "developer.mozilla.org", "learn.microsoft.com",
     "arxiv.org", "pypi.org", "npmjs.com", "stackoverflow.com", "reuters.com",
     "bbc.com", "theguardian.com", "techcrunch.com", "wired.com", "modelcontextprotocol.io",
+    "perplexity.ai", "mistral.ai", "cohere.com", "deepseek.com", "replit.com",
+    "resend.com", "posthog.com", "plausible.io", "neon.tech", "turso.tech",
+    "fly.io", "railway.com", "render.com", "clerk.com", "paddle.com",
+    "dodopayments.com", "mintlify.com", "readme.com", "langchain.com", "llamaindex.ai",
 ]
 
 
@@ -43,15 +47,35 @@ def _make_opener() -> urllib.request.OpenerDirector:
     return urllib.request.build_opener()
 
 
+def _make_direct_opener() -> urllib.request.OpenerDirector:
+    return urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+
 def _fetch(opener: urllib.request.OpenerDirector, url: str) -> tuple[int | None, str, str]:
-    req = urllib.request.Request(url, headers={"User-Agent": "ProbeGrid-AgentSpec/0.1"})
-    try:
-        with opener.open(req, timeout=10) as resp:
-            return getattr(resp, "status", 200), str(resp.headers.get("Content-Type") or ""), resp.read(120_000).decode("utf-8", errors="replace")
-    except urllib.error.HTTPError as e:
-        return e.code, str((e.headers or {}).get("Content-Type") or ""), ""
-    except Exception:
-        return None, "", ""
+    has_proxy = bool(os.environ.get("HTTPS_PROXY") or os.environ.get("HTTP_PROXY"))
+    openers = [opener, _make_direct_opener()] if has_proxy else [opener]
+    for op in openers:
+        req = urllib.request.Request(url, headers={"User-Agent": "ProbeGrid-AgentSpec/0.2"})
+        try:
+            with op.open(req, timeout=10) as resp:
+                return getattr(resp, "status", 200), str(resp.headers.get("Content-Type") or ""), resp.read(120_000).decode("utf-8", errors="replace")
+        except urllib.error.HTTPError as e:
+            return e.code, str((e.headers or {}).get("Content-Type") or ""), ""
+        except Exception:
+            continue
+    return None, "", ""
+
+
+def build_shields_endpoint(domain: str, llms_st: str, tdm_st: str, a2a_st: str) -> dict[str, Any]:
+    """Static Shields.io endpoint JSON (zero dynamic server cost)."""
+    passes = sum(1 for x in (llms_st, tdm_st, a2a_st) if x == "pass")
+    color = "brightgreen" if passes == 3 else ("blue" if passes == 2 else ("yellow" if passes == 1 else "lightgrey"))
+    return {
+        "schemaVersion": 1,
+        "label": "AgentSpec",
+        "message": f"{passes}/3 specs ({domain})",
+        "color": color,
+    }
 
 
 def render_badge_svg(domain: str, llms_st: str, tdm_st: str, a2a_st: str) -> str:
@@ -149,11 +173,14 @@ def render_html(payload: dict[str, Any]) -> str:
     <thead><tr><th>Domain</th><th>/llms.txt</th><th>tdmrep.json</th><th>A2A Card</th><th class="num">Passed</th></tr></thead>
     <tbody>{table_rows}</tbody>
   </table></div>
-  <h2 style="margin-top:24px;font-size:1.1rem">Use in GitHub Actions CI</h2>
-  <pre><code>- uses: shuteng8787-sudo/probegrid/e3-agentspec-check@main
+  <h2 style="margin-top:24px;font-size:1.1rem">Embed Static Shields.io Badge (Zero Server Cost) &amp; GitHub Actions CI</h2>
+  <pre><code>![AgentSpec](https://img.shields.io/endpoint?url=https://shuteng8787-sudo.github.io/probegrid/e3/badges/docs-anthropic-com.json)
+
+- uses: shuteng8787-sudo/probegrid/e3-agentspec-check@main
   with:
     spec: mcp-server-json
     file: ./server.json</code></pre>
+  <p style="color:var(--muted);font-size:12px;margin-top:18px">Objective public protocol telemetry only (<code>/llms.txt</code>, W3C <code>tdmrep.json</code>, A2A <code>agent-card.json</code>). Not security certification, endorsement, or legal advice.</p>
 </div>
 </body></html>
 """
@@ -163,7 +190,14 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--validate", choices=["a2a", "tdmrep", "llms-txt", "mcp-server-json"])
     parser.add_argument("--file")
+    parser.add_argument("--domain", help="Validate a single live domain from CLI (e.g. docs.anthropic.com)")
     args = parser.parse_args()
+
+    if args.domain:
+        dom = args.domain.strip().removeprefix("https://").removeprefix("http://").split("/")[0]
+        res = scan_domain(_make_opener(), dom)
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return 0
 
     if args.validate and args.file:
         text = Path(args.file).read_text(encoding="utf-8", errors="replace")
@@ -194,6 +228,8 @@ def main() -> int:
         slug = d["domain"].replace(".", "-")
         svg = render_badge_svg(d["domain"], d["llms_txt"]["status"], d["tdmrep"]["status"], d["a2a_agent_card"]["status"])
         (BADGES_DIR / f"{slug}.svg").write_text(svg, encoding="utf-8")
+        ep_json = build_shields_endpoint(d["domain"], d["llms_txt"]["status"], d["tdmrep"]["status"], d["a2a_agent_card"]["status"])
+        (BADGES_DIR / f"{slug}.json").write_text(json.dumps(ep_json, ensure_ascii=False), encoding="utf-8")
 
     summary = {
         "domains_scanned": len(results),
