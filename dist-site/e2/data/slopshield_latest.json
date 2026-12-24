@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T17:04:56Z",
+  "generated_at": "2026-12-24T00:02:43Z",
   "summary": {
     "packages_watched": 50,
     "suddenly_claimed_alert": 0,
@@ -33,7 +33,7 @@
       "package": "react-codeshift",
       "http_status": 200,
       "status": "newly_registered_watch",
-      "age_days": 342,
+      "age_days": 343,
       "releases_count": 1,
       "has_repo": false
     },
@@ -447,7 +447,7 @@
       "package": "fastapi-mcp-router",
       "http_status": 200,
       "status": "established_package",
-      "age_days": 296,
+      "age_days": 297,
       "releases_count": 13,
       "has_repo": true
     },
@@ -456,7 +456,7 @@
       "package": "pytest-llm-assert",
       "http_status": 200,
       "status": "established_package",
-      "age_days": 325,
+      "age_days": 326,
       "releases_count": 7,
       "has_repo": true
     }
