@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-24T17:06:29Z",
+  "generated_at": "2026-12-25T17:07:13Z",
   "summary": {
     "domains_scanned": 50,
-    "llms_pass": 24,
-    "llms_partial": 2,
+    "llms_pass": 28,
+    "llms_partial": 3,
     "tdmrep_pass": 0,
-    "a2a_pass": 1
+    "a2a_pass": 2
   },
   "domains": [
     {
@@ -37,7 +37,81 @@
       }
     },
     {
+      "domain": "modelcontextprotocol.io",
+      "specs_passed": 2,
+      "llms_txt": {
+        "spec": "llms_txt",
+        "status": "pass",
+        "score": 85,
+        "issues": [
+          {
+            "rule_id": "MISSING_SUMMARY",
+            "message": "Missing `> summary` blockquote.",
+            "fix_hint": "Add a 1-line `> ...` summary below H1."
+          }
+        ]
+      },
+      "tdmrep": {
+        "spec": "tdmrep",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/tdmrep.json found.",
+            "fix_hint": "Publish W3C TDMRep JSON array at /.well-known/tdmrep.json."
+          }
+        ]
+      },
+      "a2a_agent_card": {
+        "spec": "a2a_agent_card",
+        "status": "pass",
+        "score": 90,
+        "issues": [
+          {
+            "rule_id": "MISSING_DESCRIPTION",
+            "message": "Missing `description`.",
+            "fix_hint": "Add a concise agent description."
+          }
+        ]
+      }
+    },
+    {
       "domain": "apify.com",
+      "specs_passed": 1,
+      "llms_txt": {
+        "spec": "llms_txt",
+        "status": "pass",
+        "score": 100,
+        "issues": []
+      },
+      "tdmrep": {
+        "spec": "tdmrep",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/tdmrep.json found.",
+            "fix_hint": "Publish W3C TDMRep JSON array at /.well-known/tdmrep.json."
+          }
+        ]
+      },
+      "a2a_agent_card": {
+        "spec": "a2a_agent_card",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/agent-card.json found.",
+            "fix_hint": "Serve valid JSON at /.well-known/agent-card.json."
+          }
+        ]
+      }
+    },
+    {
+      "domain": "clerk.com",
       "specs_passed": 1,
       "llms_txt": {
         "spec": "llms_txt",
@@ -491,6 +565,40 @@
       }
     },
     {
+      "domain": "mintlify.com",
+      "specs_passed": 1,
+      "llms_txt": {
+        "spec": "llms_txt",
+        "status": "pass",
+        "score": 100,
+        "issues": []
+      },
+      "tdmrep": {
+        "spec": "tdmrep",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/tdmrep.json found.",
+            "fix_hint": "Publish W3C TDMRep JSON array at /.well-known/tdmrep.json."
+          }
+        ]
+      },
+      "a2a_agent_card": {
+        "spec": "a2a_agent_card",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/agent-card.json found.",
+            "fix_hint": "Serve valid JSON at /.well-known/agent-card.json."
+          }
+        ]
+      }
+    },
+    {
       "domain": "mistral.ai",
       "specs_passed": 1,
       "llms_txt": {
@@ -508,6 +616,40 @@
             "rule_id": "NOT_FOUND",
             "message": "No /.well-known/tdmrep.json found.",
             "fix_hint": "Publish W3C TDMRep JSON array at /.well-known/tdmrep.json."
+          }
+        ]
+      },
+      "a2a_agent_card": {
+        "spec": "a2a_agent_card",
+        "status": "missing",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/agent-card.json found.",
+            "fix_hint": "Serve valid JSON at /.well-known/agent-card.json."
+          }
+        ]
+      }
+    },
+    {
+      "domain": "neon.tech",
+      "specs_passed": 1,
+      "llms_txt": {
+        "spec": "llms_txt",
+        "status": "pass",
+        "score": 100,
+        "issues": []
+      },
+      "tdmrep": {
+        "spec": "tdmrep",
+        "status": "unreachable",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "UNREACHABLE",
+            "message": "Network error fetching tdmrep.json.",
+            "fix_hint": "Verify HTTPS reachability."
           }
         ]
       },
@@ -951,46 +1093,6 @@
       }
     },
     {
-      "domain": "clerk.com",
-      "specs_passed": 0,
-      "llms_txt": {
-        "spec": "llms_txt",
-        "status": "unreachable",
-        "score": 0,
-        "issues": [
-          {
-            "rule_id": "UNREACHABLE",
-            "message": "Network error fetching /llms.txt.",
-            "fix_hint": "Verify HTTPS reachability."
-          }
-        ]
-      },
-      "tdmrep": {
-        "spec": "tdmrep",
-        "status": "unreachable",
-        "score": 0,
-        "issues": [
-          {
-            "rule_id": "UNREACHABLE",
-            "message": "Network error fetching tdmrep.json.",
-            "fix_hint": "Verify HTTPS reachability."
-          }
-        ]
-      },
-      "a2a_agent_card": {
-        "spec": "a2a_agent_card",
-        "status": "unreachable",
-        "score": 0,
-        "issues": [
-          {
-            "rule_id": "UNREACHABLE",
-            "message": "Network error fetching Agent Card.",
-            "fix_hint": "Ensure HTTPS endpoint is publicly reachable."
-          }
-        ]
-      }
-    },
-    {
       "domain": "cohere.com",
       "specs_passed": 0,
       "llms_txt": {
@@ -1186,126 +1288,6 @@
             "rule_id": "HTTP_ERROR",
             "message": "Unexpected HTTP 401.",
             "fix_hint": "Return HTTP 200 with application/json."
-          }
-        ]
-      }
-    },
-    {
-      "domain": "mintlify.com",
-      "specs_passed": 0,
-      "llms_txt": {
-        "spec": "llms_txt",
-        "status": "unreachable",
-        "score": 0,
-        "issues": [
-          {
-            "rule_id": "UNREACHABLE",
-            "message": "Network error fetching /llms.txt.",
-            "fix_hint": "Verify HTTPS reachability."
-          }
-        ]
-      },
-      "tdmrep": {
-        "spec": "tdmrep",
-        "status": "unreachable",
-        "score": 0,
-        "issues": [
-          {
-            "rule_id": "UNREACHABLE",
-            "message": "Network error fetching tdmrep.json.",
-            "fix_hint": "Verify HTTPS reachability."
-          }
-        ]
-      },
-      "a2a_agent_card": {
-        "spec": "a2a_agent_card",
-        "status": "unreachable",
-        "score": 0,
-        "issues": [
-          {
-            "rule_id": "UNREACHABLE",
-            "message": "Network error fetching Agent Card.",
-            "fix_hint": "Ensure HTTPS endpoint is publicly reachable."
-          }
-        ]
-      }
-    },
-    {
-      "domain": "modelcontextprotocol.io",
-      "specs_passed": 0,
-      "llms_txt": {
-        "spec": "llms_txt",
-        "status": "unreachable",
-        "score": 0,
-        "issues": [
-          {
-            "rule_id": "UNREACHABLE",
-            "message": "Network error fetching /llms.txt.",
-            "fix_hint": "Verify HTTPS reachability."
-          }
-        ]
-      },
-      "tdmrep": {
-        "spec": "tdmrep",
-        "status": "unreachable",
-        "score": 0,
-        "issues": [
-          {
-            "rule_id": "UNREACHABLE",
-            "message": "Network error fetching tdmrep.json.",
-            "fix_hint": "Verify HTTPS reachability."
-          }
-        ]
-      },
-      "a2a_agent_card": {
-        "spec": "a2a_agent_card",
-        "status": "unreachable",
-        "score": 0,
-        "issues": [
-          {
-            "rule_id": "UNREACHABLE",
-            "message": "Network error fetching Agent Card.",
-            "fix_hint": "Ensure HTTPS endpoint is publicly reachable."
-          }
-        ]
-      }
-    },
-    {
-      "domain": "neon.tech",
-      "specs_passed": 0,
-      "llms_txt": {
-        "spec": "llms_txt",
-        "status": "unreachable",
-        "score": 0,
-        "issues": [
-          {
-            "rule_id": "UNREACHABLE",
-            "message": "Network error fetching /llms.txt.",
-            "fix_hint": "Verify HTTPS reachability."
-          }
-        ]
-      },
-      "tdmrep": {
-        "spec": "tdmrep",
-        "status": "unreachable",
-        "score": 0,
-        "issues": [
-          {
-            "rule_id": "UNREACHABLE",
-            "message": "Network error fetching tdmrep.json.",
-            "fix_hint": "Verify HTTPS reachability."
-          }
-        ]
-      },
-      "a2a_agent_card": {
-        "spec": "a2a_agent_card",
-        "status": "unreachable",
-        "score": 0,
-        "issues": [
-          {
-            "rule_id": "UNREACHABLE",
-            "message": "Network error fetching Agent Card.",
-            "fix_hint": "Ensure HTTPS endpoint is publicly reachable."
           }
         ]
       }
@@ -1795,25 +1777,25 @@
       "specs_passed": 0,
       "llms_txt": {
         "spec": "llms_txt",
-        "status": "unreachable",
-        "score": 0,
+        "status": "partial",
+        "score": 75,
         "issues": [
           {
-            "rule_id": "UNREACHABLE",
-            "message": "Network error fetching /llms.txt.",
-            "fix_hint": "Verify HTTPS reachability."
+            "rule_id": "MISSING_LINKS",
+            "message": "No Markdown links `[name](https://...)` found.",
+            "fix_hint": "Add curated links to key docs and JSON feeds."
           }
         ]
       },
       "tdmrep": {
         "spec": "tdmrep",
-        "status": "unreachable",
+        "status": "missing",
         "score": 0,
         "issues": [
           {
-            "rule_id": "UNREACHABLE",
-            "message": "Network error fetching tdmrep.json.",
-            "fix_hint": "Verify HTTPS reachability."
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/tdmrep.json found.",
+            "fix_hint": "Publish W3C TDMRep JSON array at /.well-known/tdmrep.json."
           }
         ]
       },
