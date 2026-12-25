@@ -59,14 +59,15 @@ def _build_mcp_telemetry_index_md(e1_full: dict[str, Any], built_at: str) -> str
         f"> Last updated: `{built_at}` · Probed: **{s.get('probed_count', 0)}** · Handshake OK: **{s.get('live_handshake_ok', 0)}** · Auth-Gated Live: **{s.get('auth_gated_live', 0)}**",
         "> **Disclaimer**: Independent Layer-1 open-data sandbox. Objective HTTP/JSON-RPC handshake telemetry only — **not security certification, endorsement, or legal advice.**",
         "",
-        "| Server | Transport | State | HTTP | Latency | Uptime | Endpoint |",
-        "| :--- | :--- | :--- | :---: | :---: | :---: | :--- |",
+        "| Server | Transport | State | Reason | HTTP | Latency | Uptime | Endpoint |",
+        "| :--- | :--- | :--- | :--- | :---: | :---: | :---: | :--- |",
     ]
     for r in eps:
         up = f"{r['uptime_pct']:.1f}%" if r.get("uptime_pct") is not None else "n/a"
         code = str(r.get("http_status") or "-")
+        reason = str(r.get("reason_code") or r.get("error") or "-")[:40]
         lines.append(
-            f"| `{r.get('name', '')}` | `{r.get('transport', '')}` | `{r.get('state', '')}` | {code} | {r.get('latency_ms', 0)}ms | {up} | `{r.get('url', '')}` |"
+            f"| `{r.get('name', '')}` | `{r.get('transport', '')}` | `{r.get('state', '')}` | `{reason}` | {code} | {r.get('latency_ms', 0)}ms | {up} | `{r.get('url', '')}` |"
         )
     return "\n".join(lines) + "\n"
 
