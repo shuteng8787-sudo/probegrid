@@ -7,6 +7,7 @@ import html
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -51,19 +52,28 @@ def _make_direct_opener() -> urllib.request.OpenerDirector:
     return urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 
-def _fetch(opener: urllib.request.OpenerDirector, url: str) -> tuple[int | None, str, str]:
+def _fetch(opener: urllib.request.OpenerDirector, url: str, retries: int = 1, timeout: int = 8) -> tuple[int | None, str, str]:
     has_proxy = bool(os.environ.get("HTTPS_PROXY") or os.environ.get("HTTP_PROXY"))
     openers = [opener, _make_direct_opener()] if has_proxy else [opener]
-    for op in openers:
-        req = urllib.request.Request(url, headers={"User-Agent": "ProbeGrid-AgentSpec/0.2"})
-        try:
-            with op.open(req, timeout=10) as resp:
-                return getattr(resp, "status", 200), str(resp.headers.get("Content-Type") or ""), resp.read(120_000).decode("utf-8", errors="replace")
-        except urllib.error.HTTPError as e:
-            return e.code, str((e.headers or {}).get("Content-Type") or ""), ""
-        except Exception:
-            continue
-    return None, "", ""
+    retryable_http = {429, 502, 503, 504}
+    last_http: tuple[int | None, str, str] | None = None
+    for attempt in range(retries + 1):
+        for op in openers:
+            req = urllib.request.Request(url, headers={"User-Agent": "ProbeGrid-AgentSpec/0.2"})
+            try:
+                with op.open(req, timeout=timeout) as resp:
+                    return getattr(resp, "status", 200), str(resp.headers.get("Content-Type") or ""), resp.read(120_000).decode("utf-8", errors="replace")
+            except urllib.error.HTTPError as e:
+                code = getattr(e, "code", None)
+                hdrs = str((e.headers or {}).get("Content-Type") or "")
+                if code not in retryable_http:
+                    return code, hdrs, ""
+                last_http = (code, hdrs, "")
+            except Exception:
+                continue
+        if attempt < retries:
+            time.sleep(0.4 * (attempt + 1))
+    return last_http if last_http is not None else (None, "", "")
 
 
 def build_shields_endpoint(domain: str, llms_st: str, tdm_st: str, a2a_st: str) -> dict[str, Any]:
@@ -218,7 +228,7 @@ def main() -> int:
     opener = _make_opener()
 
     results: list[dict[str, Any]] = []
-    with ThreadPoolExecutor(max_workers=10) as ex:
+    with ThreadPoolExecutor(max_workers=15) as ex:
         futs = [ex.submit(scan_domain, opener, dom) for dom in DOMAINS]
         for fut in as_completed(futs):
             results.append(fut.result())

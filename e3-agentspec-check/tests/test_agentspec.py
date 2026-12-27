@@ -35,6 +35,37 @@ class TestAgentSpec(unittest.TestCase):
         self.assertIn("2/3 specs", svg)
         self.assertTrue(svg.startswith("<svg"))
 
+    def test_fetch_retries_transient_errors(self) -> None:
+        class _Resp:
+            status = 200
+            headers = {"Content-Type": "text/markdown"}
+
+            def read(self, _n: int) -> bytes:
+                return b"# Demo\n> Ok\n"
+
+            def __enter__(self) -> "_Resp":
+                return self
+
+            def __exit__(self, *_a: object) -> None:
+                return None
+
+        class _FlakyOpener:
+            def __init__(self) -> None:
+                self.calls = 0
+
+            def open(self, _req: object, timeout: int = 12) -> _Resp:
+                self.calls += 1
+                if self.calls == 1:
+                    raise TimeoutError("transient timeout")
+                return _Resp()
+
+        op = _FlakyOpener()
+        st, ct, body = collector._fetch(op, "https://example.com/llms.txt", retries=1, timeout=1)  # type: ignore[arg-type]
+        self.assertEqual(st, 200)
+        self.assertEqual(ct, "text/markdown")
+        self.assertIn("# Demo", body)
+        self.assertEqual(op.calls, 2)
+
 
 if __name__ == "__main__":
     unittest.main()
