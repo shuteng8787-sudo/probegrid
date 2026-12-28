@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import json
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+SHANGHAI_TZ = timezone(timedelta(hours=8), name="Asia/Shanghai")
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -26,7 +28,7 @@ def main() -> int:
                 except Exception:
                     continue
     recent = rows[-7:]
-    today_str = datetime.now().strftime("%Y-%m-%d")
+    today_str = datetime.now(SHANGHAI_TZ).strftime("%Y-%m-%d")
     ok_cnt = sum(1 for r in recent if r.get("status") == "OK")
     out = [
         f"# ProbeGrid（05 · #14–#17）周度复盘（{today_str}）",

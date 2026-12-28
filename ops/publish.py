@@ -7,8 +7,10 @@ import os
 import shutil
 import subprocess
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+SHANGHAI_TZ = timezone(timedelta(hours=8), name="Asia/Shanghai")
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -92,7 +94,7 @@ def main() -> int:
             "site": site_info,
         }, ensure_ascii=False, indent=2))
         return 0
-    msg = f"chore(auto): nightly update {datetime.now().strftime('%Y-%m-%d %H:%M')}"
+    msg = f"chore(auto): nightly update {datetime.now(SHANGHAI_TZ).strftime('%Y-%m-%d %H:%M')}"
     subprocess.run([git_bin, "commit", "-m", msg], cwd=str(ROOT_DIR), check=True, timeout=30)
     push_env = dict(os.environ)
     if env.get("HTTP_PROXY"):
