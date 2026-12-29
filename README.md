@@ -1,11 +1,47 @@
 # ProbeGrid
 
 [![ProbeGrid CI](https://github.com/shuteng8787-sudo/probegrid/actions/workflows/ci.yml/badge.svg)](https://github.com/shuteng8787-sudo/probegrid/actions/workflows/ci.yml)
+[![AgentSpec Action](https://img.shields.io/badge/GitHub%20Action-agentspec--check%40v1-2ea44f?logo=githubactions)](https://github.com/shuteng8787-sudo/agentspec-check-action)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 Multi-dimensional, ultra-lightweight **open-data verification & trust telemetry** built for an AI-saturated web. Rather than relying only on archival snapshots, ProbeGrid tests **live execution reliability**, **supply-chain anti-slop signals**, **protocol conformance**, and **machine-resolved forward calibration**.
 
 - **Live Portal**: <https://shuteng8787-sudo.github.io/probegrid/>
+
+## What It Answers
+
+- *Is that remote MCP server in the Official Registry actually answering JSON-RPC 2.0 `initialize` today, or returning 401/405/5xx?* -> [`/e1/`](https://shuteng8787-sudo.github.io/probegrid/e1/)
+- *Is an AI-hallucinated PyPI or npm package name still vacant (404), or has someone claimed it (slopsquatting risk)?* -> [`/e2/`](https://shuteng8787-sudo.github.io/probegrid/e2/)
+- *Does a domain pass `/llms.txt`, W3C `tdmrep.json`, and A2A `agent-card.json` conformance checks in CI?* -> [`/e3/`](https://shuteng8787-sudo.github.io/probegrid/e3/)
+
+## 30-Second Quickstart (Zero `npm` / `PyPI` Install Required)
+
+### 1. Check a package name for slopsquatting signals (Pure Python 3 stdlib)
+
+```bash
+git clone --depth 1 https://github.com/shuteng8787-sudo/probegrid.git && cd probegrid
+python e2-slopshield/collector.py --check pypi langchain-helper
+```
+
+### 2. Add AgentSpec Conformance Check to GitHub Actions (5 lines)
+
+```yaml
+# .github/workflows/agentspec.yml
+on: [push, pull_request]
+jobs:
+  agentspec:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: shuteng8787-sudo/agentspec-check-action@v1
+        with:
+          url: https://your-domain.example
+```
+
+Embed a static badge for passing repos:
+
+```markdown
+[![AgentSpec Checked](https://img.shields.io/badge/AgentSpec-Checked-2ea44f)](https://github.com/shuteng8787-sudo/agentspec-check-action)
+```
 
 ## Four Orthogonal Trust Tracks
 
