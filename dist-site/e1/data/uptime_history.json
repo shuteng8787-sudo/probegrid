@@ -78,6 +78,11 @@
       "date": "2026-12-29",
       "state": "live_handshake_ok",
       "latency_ms": 468
+    },
+    {
+      "date": "2026-12-30",
+      "state": "live_handshake_ok",
+      "latency_ms": 924
     }
   ],
   "https://begad.ae/api/agent/mcp": [
@@ -152,6 +157,11 @@
       "date": "2026-12-29",
       "state": "live_handshake_ok",
       "latency_ms": 609
+    },
+    {
+      "date": "2026-12-30",
+      "state": "live_handshake_ok",
+      "latency_ms": 1000
     }
   ],
   "https://tipline.brainy.ae/mcp": [
@@ -290,6 +300,11 @@
       "date": "2026-12-29",
       "state": "live_handshake_ok",
       "latency_ms": 975
+    },
+    {
+      "date": "2026-12-30",
+      "state": "live_handshake_ok",
+      "latency_ms": 1253
     }
   ],
   "https://apexai.academy/mcp": [
@@ -327,6 +342,11 @@
       "date": "2026-12-29",
       "state": "live_handshake_ok",
       "latency_ms": 754
+    },
+    {
+      "date": "2026-12-30",
+      "state": "unreachable",
+      "latency_ms": 13537
     }
   ],
   "https://easyvoice.ae/api/mcp": [
@@ -470,6 +490,11 @@
       "date": "2026-12-29",
       "state": "live_handshake_ok",
       "latency_ms": 973
+    },
+    {
+      "date": "2026-12-30",
+      "state": "live_handshake_ok",
+      "latency_ms": 1531
     }
   ],
   "https://www.beachclubs.ae/mcp": [
@@ -507,6 +532,11 @@
       "date": "2026-12-29",
       "state": "live_handshake_ok",
       "latency_ms": 1686
+    },
+    {
+      "date": "2026-12-30",
+      "state": "live_handshake_ok",
+      "latency_ms": 1872
     }
   ],
   "https://prices.brainy.ae/mcp": [
@@ -576,6 +606,11 @@
       "date": "2026-12-29",
       "state": "live_handshake_ok",
       "latency_ms": 1090
+    },
+    {
+      "date": "2026-12-30",
+      "state": "live_handshake_ok",
+      "latency_ms": 1761
     }
   ],
   "https://mcp.discond.ae/mcp": [
@@ -645,6 +680,11 @@
       "date": "2026-12-29",
       "state": "live_handshake_ok",
       "latency_ms": 2196
+    },
+    {
+      "date": "2026-12-30",
+      "state": "unreachable",
+      "latency_ms": 16470
     }
   ],
   "https://jasonlau.academy/mcp": [
@@ -682,6 +722,11 @@
       "date": "2026-12-29",
       "state": "live_handshake_ok",
       "latency_ms": 854
+    },
+    {
+      "date": "2026-12-30",
+      "state": "live_handshake_ok",
+      "latency_ms": 4214
     }
   ],
   "https://colleague.ac/polls/mcp": [
@@ -719,6 +764,11 @@
       "date": "2026-12-29",
       "state": "live_handshake_ok",
       "latency_ms": 10758
+    },
+    {
+      "date": "2026-12-30",
+      "state": "unreachable",
+      "latency_ms": 16593
     }
   ],
   "https://mcp.pantheon.ad/mcp": [
@@ -756,6 +806,11 @@
       "date": "2026-12-29",
       "state": "live_handshake_ok",
       "latency_ms": 10822
+    },
+    {
+      "date": "2026-12-30",
+      "state": "live_handshake_ok",
+      "latency_ms": 9153
     }
   ],
   "https://api.tide.ad/mcp": [
@@ -793,6 +848,11 @@
       "date": "2026-12-29",
       "state": "live_handshake_ok",
       "latency_ms": 2671
+    },
+    {
+      "date": "2026-12-30",
+      "state": "live_handshake_ok",
+      "latency_ms": 8019
     }
   ],
   "https://app.apogee.ad/mcp": [
@@ -830,6 +890,11 @@
       "date": "2026-12-29",
       "state": "auth_gated_live",
       "latency_ms": 996
+    },
+    {
+      "date": "2026-12-30",
+      "state": "auth_gated_live",
+      "latency_ms": 1377
     }
   ],
   "https://careercopilot.academy/api/mcp": [
@@ -867,6 +932,11 @@
       "date": "2026-12-29",
       "state": "auth_gated_live",
       "latency_ms": 465
+    },
+    {
+      "date": "2026-12-30",
+      "state": "auth_gated_live",
+      "latency_ms": 880
     }
   ],
   "https://mcp.nineloops.ae/mcp": [
@@ -921,6 +991,11 @@
       "date": "2026-12-29",
       "state": "auth_gated_live",
       "latency_ms": 967
+    },
+    {
+      "date": "2026-12-30",
+      "state": "auth_gated_live",
+      "latency_ms": 811
     }
   ],
   "https://googleads-mcp.mycontent.academy/mcp": [
@@ -958,6 +1033,11 @@
       "date": "2026-12-29",
       "state": "unreachable",
       "latency_ms": 16503
+    },
+    {
+      "date": "2026-12-30",
+      "state": "auth_gated_live",
+      "latency_ms": 9117
     }
   ],
   "https://mcp.snag.ac/mcp": [
@@ -995,6 +1075,11 @@
       "date": "2026-12-29",
       "state": "auth_gated_live",
       "latency_ms": 743
+    },
+    {
+      "date": "2026-12-30",
+      "state": "auth_gated_live",
+      "latency_ms": 1461
     }
   ],
   "https://api.serviceengineer.academy/mcp": [
@@ -1032,6 +1117,11 @@
       "date": "2026-12-29",
       "state": "auth_gated_live",
       "latency_ms": 975
+    },
+    {
+      "date": "2026-12-30",
+      "state": "auth_gated_live",
+      "latency_ms": 1260
     }
   ],
   "https://mcp.framerfy.ae/mcp": [
@@ -1096,6 +1186,11 @@
       "date": "2026-12-29",
       "state": "auth_gated_live",
       "latency_ms": 952
+    },
+    {
+      "date": "2026-12-30",
+      "state": "auth_gated_live",
+      "latency_ms": 1549
     }
   ],
   "https://sh.inference.ac": [
@@ -1133,6 +1228,11 @@
       "date": "2026-12-29",
       "state": "auth_gated_live",
       "latency_ms": 2340
+    },
+    {
+      "date": "2026-12-30",
+      "state": "auth_gated_live",
+      "latency_ms": 2076
     }
   ],
   "https://mcp.tributs.ad/mcp": [
@@ -1170,6 +1270,11 @@
       "date": "2026-12-29",
       "state": "auth_gated_live",
       "latency_ms": 2844
+    },
+    {
+      "date": "2026-12-30",
+      "state": "unreachable",
+      "latency_ms": 17542
     }
   ],
   "https://mcp.grovisor.ae/": [
@@ -1234,6 +1339,11 @@
       "date": "2026-12-29",
       "state": "live_handshake_ok",
       "latency_ms": 613
+    },
+    {
+      "date": "2026-12-30",
+      "state": "unreachable",
+      "latency_ms": 13374
     }
   ],
   "https://employerofrecord.ae/mcp": [
@@ -1325,6 +1435,11 @@
       "date": "2026-12-29",
       "state": "auth_gated_live",
       "latency_ms": 13932
+    },
+    {
+      "date": "2026-12-30",
+      "state": "auth_gated_live",
+      "latency_ms": 14922
     }
   ],
   "https://app.hirevana.ae/mcp": [
@@ -1393,6 +1508,11 @@
       "date": "2026-12-29",
       "state": "live_handshake_ok",
       "latency_ms": 1889
+    },
+    {
+      "date": "2026-12-30",
+      "state": "unreachable",
+      "latency_ms": 13283
     }
   ],
   "https://newscience.ac/api/mcp/fda-dates": [
@@ -1405,6 +1525,11 @@
       "date": "2026-12-29",
       "state": "live_handshake_ok",
       "latency_ms": 480
+    },
+    {
+      "date": "2026-12-30",
+      "state": "unreachable",
+      "latency_ms": 13073
     }
   ],
   "https://newscience.ac/api/mcp/jpm-2027": [
@@ -1417,6 +1542,11 @@
       "date": "2026-12-29",
       "state": "live_handshake_ok",
       "latency_ms": 804
+    },
+    {
+      "date": "2026-12-30",
+      "state": "unreachable",
+      "latency_ms": 13170
     }
   ],
   "https://newscience.ac/api/mcp/biotech-watchlist": [
@@ -1429,6 +1559,11 @@
       "date": "2026-12-29",
       "state": "live_handshake_ok",
       "latency_ms": 1890
+    },
+    {
+      "date": "2026-12-30",
+      "state": "unreachable",
+      "latency_ms": 13053
     }
   ],
   "https://newscience.ac/api/mcp/fda-letters": [
@@ -1441,6 +1576,11 @@
       "date": "2026-12-29",
       "state": "live_handshake_ok",
       "latency_ms": 778
+    },
+    {
+      "date": "2026-12-30",
+      "state": "unreachable",
+      "latency_ms": 13149
     }
   ],
   "https://newscience.ac/api/mcp/trial-delays": [
@@ -1453,6 +1593,11 @@
       "date": "2026-12-29",
       "state": "live_handshake_ok",
       "latency_ms": 524
+    },
+    {
+      "date": "2026-12-30",
+      "state": "unreachable",
+      "latency_ms": 13066
     }
   ],
   "https://newscience.ac/api/mcp/biotech-acquisitions": [
@@ -1465,6 +1610,11 @@
       "date": "2026-12-29",
       "state": "live_handshake_ok",
       "latency_ms": 2087
+    },
+    {
+      "date": "2026-12-30",
+      "state": "unreachable",
+      "latency_ms": 13271
     }
   ],
   "https://newscience.ac/api/mcp/biotech-stock-screener": [
@@ -1472,6 +1622,11 @@
       "date": "2026-12-29",
       "state": "live_handshake_ok",
       "latency_ms": 1511
+    },
+    {
+      "date": "2026-12-30",
+      "state": "unreachable",
+      "latency_ms": 13050
     }
   ],
   "https://newscience.ac/api/mcp/failed-trials": [
@@ -1479,6 +1634,11 @@
       "date": "2026-12-29",
       "state": "live_handshake_ok",
       "latency_ms": 1550
+    },
+    {
+      "date": "2026-12-30",
+      "state": "unreachable",
+      "latency_ms": 13043
     }
   ],
   "https://newscience.ac/api/mcp/licensing-deals": [
@@ -1486,6 +1646,11 @@
       "date": "2026-12-29",
       "state": "live_handshake_ok",
       "latency_ms": 1827
+    },
+    {
+      "date": "2026-12-30",
+      "state": "unreachable",
+      "latency_ms": 13226
     }
   ],
   "https://newscience.ac/api/mcp/drugs-in-development": [
@@ -1493,6 +1658,11 @@
       "date": "2026-12-29",
       "state": "live_handshake_ok",
       "latency_ms": 1876
+    },
+    {
+      "date": "2026-12-30",
+      "state": "unreachable",
+      "latency_ms": 13229
     }
   ],
   "https://newscience.ac/api/mcp/expected-results": [
@@ -1500,6 +1670,11 @@
       "date": "2026-12-29",
       "state": "live_handshake_ok",
       "latency_ms": 1884
+    },
+    {
+      "date": "2026-12-30",
+      "state": "unreachable",
+      "latency_ms": 13202
     }
   ],
   "https://newscience.ac/api/mcp/trial-publications": [
@@ -1507,6 +1682,39 @@
       "date": "2026-12-29",
       "state": "unreachable",
       "latency_ms": 13285
+    },
+    {
+      "date": "2026-12-30",
+      "state": "unreachable",
+      "latency_ms": 13059
+    }
+  ],
+  "https://api.anticheat.ac/mcp": [
+    {
+      "date": "2026-12-30",
+      "state": "auth_gated_live",
+      "latency_ms": 1310
+    }
+  ],
+  "https://newscience.ac/api/mcp/partner-seekers": [
+    {
+      "date": "2026-12-30",
+      "state": "unreachable",
+      "latency_ms": 13036
+    }
+  ],
+  "https://newscience.ac/api/mcp/trial-leads": [
+    {
+      "date": "2026-12-30",
+      "state": "unreachable",
+      "latency_ms": 13152
+    }
+  ],
+  "https://newscience.ac/api/mcp/fund-holdings": [
+    {
+      "date": "2026-12-30",
+      "state": "unreachable",
+      "latency_ms": 13239
     }
   ]
 }
