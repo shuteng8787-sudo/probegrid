@@ -11,6 +11,7 @@ import html
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -271,11 +272,17 @@ def fetch_remote_endpoints(opener: urllib.request.OpenerDirector, max_servers: i
         if cursor:
             params["cursor"] = cursor
         url = f"https://registry.modelcontextprotocol.io/v0/servers?{urllib.parse.urlencode(params)}"
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": "ProbeGrid-LiveProbe/0.1", "Accept": "application/json"})
-            with opener.open(req, timeout=15) as resp:
-                data = json.loads(resp.read().decode("utf-8", errors="replace"))
-        except Exception:
+        data = None
+        for attempt in range(2):
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "ProbeGrid-LiveProbe/0.1", "Accept": "application/json"})
+                with opener.open(req, timeout=15) as resp:
+                    data = json.loads(resp.read().decode("utf-8", errors="replace"))
+                break
+            except Exception:
+                if attempt == 0:
+                    time.sleep(1.0)
+        if data is None:
             break
 
         items = data.get("servers") or []
@@ -317,15 +324,20 @@ def fetch_remote_endpoints(opener: urllib.request.OpenerDirector, max_servers: i
     return endpoints
 
 
-def probe_endpoint(opener: urllib.request.OpenerDirector, ep: dict[str, str]) -> dict[str, Any]:
-    import time
-
+def probe_endpoint(
+    opener: urllib.request.OpenerDirector,
+    ep: dict[str, str],
+    retries: int = 1,
+    retry_delay: float = 0.8,
+) -> dict[str, Any]:
     t0 = time.monotonic()
     status: int | None = None
     content_type = ""
     retry_after = ""
     body = ""
     err_msg = ""
+    retryable_http = {502, 503, 504}
+
     def _build_req() -> urllib.request.Request:
         return urllib.request.Request(
             ep["url"],
@@ -340,27 +352,37 @@ def probe_endpoint(opener: urllib.request.OpenerDirector, ep: dict[str, str]) ->
 
     has_proxy = bool(os.environ.get("HTTPS_PROXY") or os.environ.get("HTTP_PROXY"))
     openers = [opener, _make_direct_opener()] if has_proxy else [opener]
-    for op in openers:
-        try:
-            with op.open(_build_req(), timeout=PROBE_TIMEOUT_SEC) as resp:
-                status = getattr(resp, "status", 200)
-                content_type = str(resp.headers.get("Content-Type") or "")
-                retry_after = str(resp.headers.get("Retry-After") or "")
-                body = resp.read(8192).decode("utf-8", errors="replace")
-                err_msg = ""
-                break
-        except urllib.error.HTTPError as e:
-            status = e.code
-            content_type = str((e.headers or {}).get("Content-Type") or "")
-            retry_after = str((e.headers or {}).get("Retry-After") or "")
+    for attempt in range(max(0, retries) + 1):
+        status = None
+        content_type = ""
+        retry_after = ""
+        body = ""
+        err_msg = ""
+        for op in openers:
             try:
-                body = e.read(2048).decode("utf-8", errors="replace")
-            except Exception:
-                body = ""
-            err_msg = f"HTTP {e.code}"
+                with op.open(_build_req(), timeout=PROBE_TIMEOUT_SEC) as resp:
+                    status = getattr(resp, "status", 200)
+                    content_type = str(resp.headers.get("Content-Type") or "")
+                    retry_after = str(resp.headers.get("Retry-After") or "")
+                    body = resp.read(8192).decode("utf-8", errors="replace")
+                    err_msg = ""
+                    break
+            except urllib.error.HTTPError as e:
+                status = e.code
+                content_type = str((e.headers or {}).get("Content-Type") or "")
+                retry_after = str((e.headers or {}).get("Retry-After") or "")
+                try:
+                    body = e.read(2048).decode("utf-8", errors="replace")
+                except Exception:
+                    body = ""
+                err_msg = f"HTTP {e.code}"
+                break
+            except Exception as exc:
+                err_msg = str(exc)[:120]
+        if status is not None and status not in retryable_http:
             break
-        except Exception as exc:
-            err_msg = str(exc)[:120]
+        if attempt < retries and retry_delay > 0:
+            time.sleep(retry_delay * (attempt + 1))
 
     latency_ms = int(round((time.monotonic() - t0) * 1000))
     det = classify_probe_details(status, content_type, body, err_msg, retry_after=retry_after)

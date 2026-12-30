@@ -6,6 +6,7 @@ import sys
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import collector  # noqa: E402
@@ -110,6 +111,35 @@ class TestLiveProbe(unittest.TestCase):
             collector.shanghai_date_str(datetime(2026, 12, 23, 15, 55, tzinfo=timezone.utc)),
             "2026-12-23",
         )
+
+    def test_probe_endpoint_retries_transient_error(self) -> None:
+        calls = {"n": 0}
+
+        class _OkResp:
+            status = 200
+            headers = {"Content-Type": "application/json"}
+
+            def read(self, _n: int) -> bytes:
+                return b'{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-03-26"}}'
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+        class _FlakyOpener:
+            def open(self, _req, timeout=8):
+                calls["n"] += 1
+                if calls["n"] == 1:
+                    raise TimeoutError("transient jitter")
+                return _OkResp()
+
+        ep = {"name": "demo/mcp@1.0", "url": "https://demo.example/mcp", "transport": "streamable-http"}
+        with mock.patch.dict("os.environ", {}, clear=True):
+            res = collector.probe_endpoint(_FlakyOpener(), ep, retries=1, retry_delay=0)
+        self.assertEqual(res["state"], "live_handshake_ok")
+        self.assertEqual(calls["n"], 2)
 
 
 if __name__ == "__main__":

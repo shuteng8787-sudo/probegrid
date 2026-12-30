@@ -55,7 +55,7 @@ def _make_direct_opener() -> urllib.request.OpenerDirector:
 def _fetch(opener: urllib.request.OpenerDirector, url: str, retries: int = 1, timeout: int = 8) -> tuple[int | None, str, str]:
     has_proxy = bool(os.environ.get("HTTPS_PROXY") or os.environ.get("HTTP_PROXY"))
     openers = [opener, _make_direct_opener()] if has_proxy else [opener]
-    retryable_http = {429, 502, 503, 504}
+    retryable_http = {429, 500, 502, 503, 504}
     last_http: tuple[int | None, str, str] | None = None
     for attempt in range(retries + 1):
         for op in openers:
@@ -72,7 +72,7 @@ def _fetch(opener: urllib.request.OpenerDirector, url: str, retries: int = 1, ti
             except Exception:
                 continue
         if attempt < retries:
-            time.sleep(0.4 * (attempt + 1))
+            time.sleep(0.8 * (attempt + 1))
     return last_http if last_http is not None else (None, "", "")
 
 
