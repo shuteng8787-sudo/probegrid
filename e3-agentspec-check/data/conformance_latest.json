@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-30T17:12:33Z",
+  "generated_at": "2026-12-31T17:10:27Z",
   "summary": {
     "domains_scanned": 50,
     "llms_pass": 25,
     "llms_partial": 2,
     "tdmrep_pass": 0,
-    "a2a_pass": 1
+    "a2a_pass": 2
   },
   "domains": [
     {
@@ -525,6 +525,46 @@
       }
     },
     {
+      "domain": "modelcontextprotocol.io",
+      "specs_passed": 1,
+      "llms_txt": {
+        "spec": "llms_txt",
+        "status": "unreachable",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "UNREACHABLE",
+            "message": "Network error fetching /llms.txt.",
+            "fix_hint": "Verify HTTPS reachability."
+          }
+        ]
+      },
+      "tdmrep": {
+        "spec": "tdmrep",
+        "status": "unreachable",
+        "score": 0,
+        "issues": [
+          {
+            "rule_id": "UNREACHABLE",
+            "message": "Network error fetching tdmrep.json.",
+            "fix_hint": "Verify HTTPS reachability."
+          }
+        ]
+      },
+      "a2a_agent_card": {
+        "spec": "a2a_agent_card",
+        "status": "pass",
+        "score": 90,
+        "issues": [
+          {
+            "rule_id": "MISSING_DESCRIPTION",
+            "message": "Missing `description`.",
+            "fix_hint": "Add a concise agent description."
+          }
+        ]
+      }
+    },
+    {
       "domain": "plausible.io",
       "specs_passed": 1,
       "llms_txt": {
@@ -1001,25 +1041,25 @@
       },
       "tdmrep": {
         "spec": "tdmrep",
-        "status": "unreachable",
+        "status": "missing",
         "score": 0,
         "issues": [
           {
-            "rule_id": "UNREACHABLE",
-            "message": "Network error fetching tdmrep.json.",
-            "fix_hint": "Verify HTTPS reachability."
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/tdmrep.json found.",
+            "fix_hint": "Publish W3C TDMRep JSON array at /.well-known/tdmrep.json."
           }
         ]
       },
       "a2a_agent_card": {
         "spec": "a2a_agent_card",
-        "status": "unreachable",
+        "status": "missing",
         "score": 0,
         "issues": [
           {
-            "rule_id": "UNREACHABLE",
-            "message": "Network error fetching Agent Card.",
-            "fix_hint": "Ensure HTTPS endpoint is publicly reachable."
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/agent-card.json found.",
+            "fix_hint": "Serve valid JSON at /.well-known/agent-card.json."
           }
         ]
       }
@@ -1241,65 +1281,25 @@
       },
       "tdmrep": {
         "spec": "tdmrep",
-        "status": "unreachable",
+        "status": "missing",
         "score": 0,
         "issues": [
           {
-            "rule_id": "UNREACHABLE",
-            "message": "Network error fetching tdmrep.json.",
-            "fix_hint": "Verify HTTPS reachability."
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/tdmrep.json found.",
+            "fix_hint": "Publish W3C TDMRep JSON array at /.well-known/tdmrep.json."
           }
         ]
       },
       "a2a_agent_card": {
         "spec": "a2a_agent_card",
-        "status": "unreachable",
+        "status": "missing",
         "score": 0,
         "issues": [
           {
-            "rule_id": "UNREACHABLE",
-            "message": "Network error fetching Agent Card.",
-            "fix_hint": "Ensure HTTPS endpoint is publicly reachable."
-          }
-        ]
-      }
-    },
-    {
-      "domain": "modelcontextprotocol.io",
-      "specs_passed": 0,
-      "llms_txt": {
-        "spec": "llms_txt",
-        "status": "unreachable",
-        "score": 0,
-        "issues": [
-          {
-            "rule_id": "UNREACHABLE",
-            "message": "Network error fetching /llms.txt.",
-            "fix_hint": "Verify HTTPS reachability."
-          }
-        ]
-      },
-      "tdmrep": {
-        "spec": "tdmrep",
-        "status": "unreachable",
-        "score": 0,
-        "issues": [
-          {
-            "rule_id": "UNREACHABLE",
-            "message": "Network error fetching tdmrep.json.",
-            "fix_hint": "Verify HTTPS reachability."
-          }
-        ]
-      },
-      "a2a_agent_card": {
-        "spec": "a2a_agent_card",
-        "status": "unreachable",
-        "score": 0,
-        "issues": [
-          {
-            "rule_id": "UNREACHABLE",
-            "message": "Network error fetching Agent Card.",
-            "fix_hint": "Ensure HTTPS endpoint is publicly reachable."
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/agent-card.json found.",
+            "fix_hint": "Serve valid JSON at /.well-known/agent-card.json."
           }
         ]
       }
@@ -1321,25 +1321,25 @@
       },
       "tdmrep": {
         "spec": "tdmrep",
-        "status": "unreachable",
+        "status": "missing",
         "score": 0,
         "issues": [
           {
-            "rule_id": "UNREACHABLE",
-            "message": "Network error fetching tdmrep.json.",
-            "fix_hint": "Verify HTTPS reachability."
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/tdmrep.json found.",
+            "fix_hint": "Publish W3C TDMRep JSON array at /.well-known/tdmrep.json."
           }
         ]
       },
       "a2a_agent_card": {
         "spec": "a2a_agent_card",
-        "status": "unreachable",
+        "status": "missing",
         "score": 0,
         "issues": [
           {
-            "rule_id": "UNREACHABLE",
-            "message": "Network error fetching Agent Card.",
-            "fix_hint": "Ensure HTTPS endpoint is publicly reachable."
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/agent-card.json found.",
+            "fix_hint": "Serve valid JSON at /.well-known/agent-card.json."
           }
         ]
       }
@@ -1801,25 +1801,25 @@
       },
       "tdmrep": {
         "spec": "tdmrep",
-        "status": "unreachable",
+        "status": "missing",
         "score": 0,
         "issues": [
           {
-            "rule_id": "UNREACHABLE",
-            "message": "Network error fetching tdmrep.json.",
-            "fix_hint": "Verify HTTPS reachability."
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/tdmrep.json found.",
+            "fix_hint": "Publish W3C TDMRep JSON array at /.well-known/tdmrep.json."
           }
         ]
       },
       "a2a_agent_card": {
         "spec": "a2a_agent_card",
-        "status": "unreachable",
+        "status": "missing",
         "score": 0,
         "issues": [
           {
-            "rule_id": "UNREACHABLE",
-            "message": "Network error fetching Agent Card.",
-            "fix_hint": "Ensure HTTPS endpoint is publicly reachable."
+            "rule_id": "NOT_FOUND",
+            "message": "No /.well-known/agent-card.json found.",
+            "fix_hint": "Serve valid JSON at /.well-known/agent-card.json."
           }
         ]
       }

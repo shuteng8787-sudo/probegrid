@@ -40,8 +40,20 @@ def shanghai_date_str(now_dt: datetime | None = None) -> str:
     return ref.astimezone(SHANGHAI_TZ).strftime("%Y-%m-%d")
 
 MAX_ENDPOINTS = 40
+MAX_PER_DOMAIN = 2
 MAX_HISTORY_DAYS = 90
 PROBE_TIMEOUT_SEC = 8
+
+
+def _endpoint_domain_key(url: str) -> str:
+    """Extract normalized registrable/base domain key to prevent single-domain concentration."""
+    host = (urllib.parse.urlparse(url).hostname or "").strip().lower().rstrip(".")
+    if not host:
+        return ""
+    parts = [p for p in host.split(".") if p]
+    if len(parts) >= 2:
+        return ".".join(parts[-2:])
+    return host
 
 INIT_PAYLOAD = json.dumps({
     "jsonrpc": "2.0",
@@ -259,10 +271,16 @@ def compute_uptime_pct(samples: list[dict[str, Any]]) -> float | None:
     return round((alive / len(eligible)) * 100.0, 1)
 
 
-def fetch_remote_endpoints(opener: urllib.request.OpenerDirector, max_servers: int = 250, limit: int = MAX_ENDPOINTS) -> list[dict[str, str]]:
-    """Discover unique remote HTTP(S) MCP endpoints from Official MCP Registry."""
+def fetch_remote_endpoints(
+    opener: urllib.request.OpenerDirector,
+    max_servers: int = 500,
+    limit: int = MAX_ENDPOINTS,
+    max_per_domain: int = MAX_PER_DOMAIN,
+) -> list[dict[str, str]]:
+    """Discover unique remote HTTP(S) MCP endpoints from Official MCP Registry with per-domain diversity cap."""
     endpoints: list[dict[str, str]] = []
     seen_urls: set[str] = set()
+    domain_counts: dict[str, int] = {}
     cursor: str | None = None
     seen_cursors: set[str] = set()
     scanned = 0
@@ -304,7 +322,12 @@ def fetch_remote_endpoints(opener: urllib.request.OpenerDirector, max_servers: i
                     continue
                 if "{" in r_url or r_url in seen_urls:
                     continue
+                dom_key = _endpoint_domain_key(r_url)
+                if max_per_domain > 0 and dom_key and domain_counts.get(dom_key, 0) >= max_per_domain:
+                    continue
                 seen_urls.add(r_url)
+                if dom_key:
+                    domain_counts[dom_key] = domain_counts.get(dom_key, 0) + 1
                 endpoints.append({
                     "name": f"{name}@{version}" if version else name,
                     "url": r_url,
@@ -484,7 +507,7 @@ def main() -> int:
     now_utc = datetime.now(timezone.utc)
     date_str = shanghai_date_str(now_utc)
 
-    endpoints = fetch_remote_endpoints(opener, max_servers=300, limit=MAX_ENDPOINTS)
+    endpoints = fetch_remote_endpoints(opener, max_servers=600, limit=MAX_ENDPOINTS)
     results: list[dict[str, Any]] = []
     with ThreadPoolExecutor(max_workers=10) as ex:
         futs = [ex.submit(probe_endpoint, opener, ep) for ep in endpoints]

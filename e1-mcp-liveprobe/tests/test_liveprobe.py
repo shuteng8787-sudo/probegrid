@@ -141,6 +141,35 @@ class TestLiveProbe(unittest.TestCase):
         self.assertEqual(res["state"], "live_handshake_ok")
         self.assertEqual(calls["n"], 2)
 
+    def test_fetch_remote_endpoints_enforces_per_domain_cap(self) -> None:
+        import json as _json
+        servers = [
+            {"server": {"name": f"ac.newscience/srv{i}", "version": "1.0", "remotes": [{"url": f"https://sub{i}.newscience.ac/mcp", "type": "streamable-http"}]}}
+            for i in range(8)
+        ] + [
+            {"server": {"name": "io.acme/demo", "version": "1.0", "remotes": [{"url": "https://acme.io/mcp", "type": "streamable-http"}]}},
+            {"server": {"name": "dev.beta/demo", "version": "1.0", "remotes": [{"url": "https://beta.dev/mcp", "type": "streamable-http"}]}},
+        ]
+
+        class _RegResp:
+            def read(self) -> bytes:
+                return _json.dumps({"servers": servers, "metadata": {}}).encode("utf-8")
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+        class _FakeOpener:
+            def open(self, _req, timeout=15):
+                return _RegResp()
+
+        eps = collector.fetch_remote_endpoints(_FakeOpener(), max_servers=50, limit=10, max_per_domain=2)
+        newscience_eps = [e for e in eps if "newscience.ac" in e["url"]]
+        self.assertEqual(len(newscience_eps), 2)
+        self.assertEqual(len(eps), 4)
+
 
 if __name__ == "__main__":
     unittest.main()
