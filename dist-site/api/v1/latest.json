@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "project": "ProbeGrid",
+  "generated_at": "2027-01-01T22:00:16Z",
+  "license": "MIT",
+  "disclaimer": "Objective open-data technical telemetry only; not security certification, endorsement, or legal advice.",
+  "summary": {
+    "e1_liveprobe": {
+      "probed_count": 40,
+      "live_handshake_ok": 21,
+      "auth_gated_live": 13,
+      "jsonrpc_error": 0,
+      "rate_limited": 0,
+      "protocol_error": 0,
+      "server_error": 0,
+      "unreachable": 6,
+      "reason_breakdown": {
+        "auth_json_or_rpc": 12,
+        "auth_other": 1,
+        "json_ok": 16,
+        "sse_ok": 5,
+        "timeout": 5,
+        "tls_eof_or_handshake": 1
+      },
+      "vantage_point": "single-node IP (multi-ASN probing on roadmap; HTTP 429 excluded from uptime denominator)"
+    },
+    "e2_slopshield": {
+      "packages_watched": 50,
+      "suddenly_claimed_alert": 0,
+      "newly_registered_watch": 3,
+      "unclaimed_vacant": 45,
+      "active_unverified": 0,
+      "established_package": 2,
+      "fetch_error": 0
+    },
+    "e3_agentspec": {
+      "domains_scanned": 50,
+      "llms_pass": 29,
+      "llms_partial": 3,
+      "tdmrep_pass": 0,
+      "a2a_pass": 2
+    },
+    "e4_techoracle": {
+      "ledger_total": 168,
+      "new_commitments": 18,
+      "open_count": 168,
+      "resolved_count": 0,
+      "newly_resolved": 0,
+      "deferred_unresolvable_count": 0,
+      "rolling_brier_score": null
+    }
+  },
+  "endpoints": {
+    "e1_liveprobe": "https://shuteng8787-sudo.github.io/probegrid/e1/data/liveprobe_latest.json",
+    "e2_slopshield": "https://shuteng8787-sudo.github.io/probegrid/e2/data/slopshield_latest.json",
+    "e3_agentspec": "https://shuteng8787-sudo.github.io/probegrid/e3/data/conformance_latest.json",
+    "e4_techoracle": "https://shuteng8787-sudo.github.io/probegrid/e4/data/techoracle_latest.json"
+  }
+}

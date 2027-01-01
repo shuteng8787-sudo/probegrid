@@ -8,4 +8,5 @@
 - [E3 AgentSpec Check](https://shuteng8787-sudo.github.io/probegrid/e3/): 50 domains (`https://shuteng8787-sudo.github.io/probegrid/e3/data/conformance_latest.json`)
 - [E4 TechOracle Brier](https://shuteng8787-sudo.github.io/probegrid/e4/): 168 immutable commitments (`https://shuteng8787-sudo.github.io/probegrid/e4/data/techoracle_latest.json`)
 - [MCP Live Telemetry Index (Markdown)](https://shuteng8787-sudo.github.io/probegrid/mcp-live-telemetry-index.md): Neutral daily handshake table (objective telemetry only)
+- [Static API v1 Snapshot](https://shuteng8787-sudo.github.io/probegrid/api/v1/latest.json): Combined read-only JSON summary endpoint
 - Static Shields.io Badge Endpoints: `https://shuteng8787-sudo.github.io/probegrid/e3/badges/<domain-slug>.json`

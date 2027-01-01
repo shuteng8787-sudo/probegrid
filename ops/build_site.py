@@ -73,10 +73,13 @@ def _build_mcp_telemetry_index_md(e1_full: dict[str, Any], built_at: str) -> str
 
 
 def build_all() -> dict[str, Any]:
+    meta_bak = (DIST_DIR / ".build_meta.json").read_text(encoding="utf-8") if (DIST_DIR / ".build_meta.json").exists() else None
     if DIST_DIR.exists():
         shutil.rmtree(DIST_DIR)
     DIST_DIR.mkdir(parents=True, exist_ok=True)
     (DIST_DIR / ".nojekyll").write_text("", encoding="utf-8")
+    if meta_bak is not None:
+        (DIST_DIR / ".build_meta.json").write_text(meta_bak, encoding="utf-8")
 
     tracks = [
         _copy_track("e1-mcp-liveprobe", "e1"),
@@ -91,9 +94,39 @@ def build_all() -> dict[str, Any]:
     e4 = _read_json("e4-techoracle-brier/data/techoracle_latest.json").get("summary", {})
 
     built_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    built_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     base_url = "https://shuteng8787-sudo.github.io/probegrid"
     (DIST_DIR / "mcp-live-telemetry-index.md").write_text(_build_mcp_telemetry_index_md(e1_full, built_at), encoding="utf-8")
+    json_ld = json.dumps(
+        [
+            {
+                "@context": "https://schema.org",
+                "@type": "Organization",
+                "name": "ProbeGrid",
+                "url": f"{base_url}/",
+                "description": "Open-data AI infrastructure trust telemetry: live MCP probes, anti-slop watchlist, protocol conformance, and calibration.",
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "Dataset",
+                "name": "ProbeGrid Live MCP, Anti-Slop, AgentSpec & Calibration Telemetry",
+                "description": "Daily JSON-RPC 2.0 remote MCP live probes, anti-slopsquatting watchlist, llms.txt/A2A conformance checks, and Brier calibration ledger. Objective technical telemetry only; not security certification or legal advice.",
+                "url": f"{base_url}/",
+                "license": "https://opensource.org/licenses/MIT",
+                "dateModified": built_iso,
+                "creator": {"@type": "Organization", "name": "ProbeGrid"},
+                "distribution": [
+                    {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{base_url}/api/v1/latest.json"},
+                    {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{base_url}/e1/data/liveprobe_latest.json"},
+                    {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{base_url}/e2/data/slopshield_latest.json"},
+                    {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{base_url}/e3/data/conformance_latest.json"},
+                    {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{base_url}/e4/data/techoracle_latest.json"},
+                ],
+            },
+        ],
+        ensure_ascii=False,
+    )
 
     html_doc = f"""<!doctype html>
 <html lang="en">
@@ -106,6 +139,7 @@ def build_all() -> dict[str, Any]:
 <meta property="og:description" content="Execution-proof MCP probing, anti-slop package watchlist, protocol conformance CI Action, and glass-box calibration ledger." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="{base_url}/" />
+<script type="application/ld+json">{json_ld}</script>
 <style>
   :root {{ color-scheme: dark; --bg:#0b1018; --card:#121926; --line:#233047; --text:#e6edf7; --muted:#8fa3bf; --accent:#38bdf8; }}
   * {{ box-sizing: border-box; }}
@@ -164,6 +198,30 @@ def build_all() -> dict[str, Any]:
 """
     (DIST_DIR / "index.html").write_text(html_doc, encoding="utf-8")
 
+    api_dir = DIST_DIR / "api" / "v1"
+    api_dir.mkdir(parents=True, exist_ok=True)
+    (api_dir / "latest.json").write_text(
+        json.dumps(
+            {
+                "schema_version": "1.0",
+                "project": "ProbeGrid",
+                "generated_at": built_iso,
+                "license": "MIT",
+                "disclaimer": "Objective open-data technical telemetry only; not security certification, endorsement, or legal advice.",
+                "summary": {"e1_liveprobe": e1, "e2_slopshield": e2, "e3_agentspec": e3, "e4_techoracle": e4},
+                "endpoints": {
+                    "e1_liveprobe": f"{base_url}/e1/data/liveprobe_latest.json",
+                    "e2_slopshield": f"{base_url}/e2/data/slopshield_latest.json",
+                    "e3_agentspec": f"{base_url}/e3/data/conformance_latest.json",
+                    "e4_techoracle": f"{base_url}/e4/data/techoracle_latest.json",
+                },
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+
     # 7/7 SEO & GEO bundle
     (DIST_DIR / "robots.txt").write_text(
         "User-agent: *\nAllow: /\n\n"
@@ -183,6 +241,7 @@ def build_all() -> dict[str, Any]:
         f"- [E3 AgentSpec Check]({base_url}/e3/): {e3.get('domains_scanned', 0)} domains (`{base_url}/e3/data/conformance_latest.json`)\n"
         f"- [E4 TechOracle Brier]({base_url}/e4/): {e4.get('ledger_total', 0)} immutable commitments (`{base_url}/e4/data/techoracle_latest.json`)\n"
         f"- [MCP Live Telemetry Index (Markdown)]({base_url}/mcp-live-telemetry-index.md): Neutral daily handshake table (objective telemetry only)\n"
+        f"- [Static API v1 Snapshot]({base_url}/api/v1/latest.json): Combined read-only JSON summary endpoint\n"
         f"- Static Shields.io Badge Endpoints: `{base_url}/e3/badges/<domain-slug>.json`\n",
         encoding="utf-8",
     )

@@ -1,6 +1,6 @@
 # MCP Live Telemetry Index (ProbeGrid E1)
 
-> Last updated: `2027-01-01 17:08 UTC` · Probed: **40** · Handshake OK: **21** · Auth-Gated Live: **13**
+> Last updated: `2027-01-01 22:00 UTC` · Probed: **40** · Handshake OK: **21** · Auth-Gated Live: **13**
 > **Disclaimer**: Independent Layer-1 open-data sandbox. Objective HTTP/JSON-RPC handshake telemetry only — **not security certification, endorsement, or legal advice.**
 
 | Server | Transport | State | Reason | HTTP | Latency | Uptime | Endpoint |
