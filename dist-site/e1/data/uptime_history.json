@@ -34,6 +34,11 @@
       "date": "2027-01-02",
       "state": "live_handshake_ok",
       "latency_ms": 976
+    },
+    {
+      "date": "2027-01-03",
+      "state": "live_handshake_ok",
+      "latency_ms": 513
     }
   ],
   "https://mrk.ae/api/mcp": [
@@ -108,6 +113,11 @@
       "date": "2027-01-02",
       "state": "live_handshake_ok",
       "latency_ms": 949
+    },
+    {
+      "date": "2027-01-03",
+      "state": "live_handshake_ok",
+      "latency_ms": 729
     }
   ],
   "https://begad.ae/api/agent/mcp": [
@@ -155,6 +165,11 @@
       "date": "2027-01-02",
       "state": "live_handshake_ok",
       "latency_ms": 634
+    },
+    {
+      "date": "2027-01-03",
+      "state": "live_handshake_ok",
+      "latency_ms": 558
     }
   ],
   "https://app.inside.ad/api/mcp": [
@@ -212,6 +227,11 @@
       "date": "2027-01-02",
       "state": "live_handshake_ok",
       "latency_ms": 1245
+    },
+    {
+      "date": "2027-01-03",
+      "state": "live_handshake_ok",
+      "latency_ms": 678
     }
   ],
   "https://tipline.brainy.ae/mcp": [
@@ -259,6 +279,11 @@
       "date": "2027-01-02",
       "state": "live_handshake_ok",
       "latency_ms": 1525
+    },
+    {
+      "date": "2027-01-03",
+      "state": "live_handshake_ok",
+      "latency_ms": 1039
     }
   ],
   "https://mcp.datadubai.ae/mcp": [
@@ -301,6 +326,11 @@
       "date": "2027-01-02",
       "state": "live_handshake_ok",
       "latency_ms": 1347
+    },
+    {
+      "date": "2027-01-03",
+      "state": "live_handshake_ok",
+      "latency_ms": 874
     }
   ],
   "https://prices.brainy.ae/mcp/v2": [
@@ -390,6 +420,11 @@
       "date": "2027-01-02",
       "state": "live_handshake_ok",
       "latency_ms": 1714
+    },
+    {
+      "date": "2027-01-03",
+      "state": "live_handshake_ok",
+      "latency_ms": 1357
     }
   ],
   "https://apexai.academy/mcp": [
@@ -447,6 +482,11 @@
       "date": "2027-01-02",
       "state": "unreachable",
       "latency_ms": 27297
+    },
+    {
+      "date": "2027-01-03",
+      "state": "unreachable",
+      "latency_ms": 27533
     }
   ],
   "https://easyvoice.ae/api/mcp": [
@@ -489,6 +529,11 @@
       "date": "2027-01-02",
       "state": "live_handshake_ok",
       "latency_ms": 1437
+    },
+    {
+      "date": "2027-01-03",
+      "state": "live_handshake_ok",
+      "latency_ms": 3483
     }
   ],
   "https://tax.brainy.ae/mcp": [
@@ -536,6 +581,11 @@
       "date": "2027-01-02",
       "state": "live_handshake_ok",
       "latency_ms": 1741
+    },
+    {
+      "date": "2027-01-03",
+      "state": "live_handshake_ok",
+      "latency_ms": 928
     }
   ],
   "https://48.brainy.ae/mcp": [
@@ -630,6 +680,11 @@
       "date": "2027-01-02",
       "state": "live_handshake_ok",
       "latency_ms": 1781
+    },
+    {
+      "date": "2027-01-03",
+      "state": "live_handshake_ok",
+      "latency_ms": 1552
     }
   ],
   "https://www.beachclubs.ae/mcp": [
@@ -687,6 +742,11 @@
       "date": "2027-01-02",
       "state": "live_handshake_ok",
       "latency_ms": 1691
+    },
+    {
+      "date": "2027-01-03",
+      "state": "live_handshake_ok",
+      "latency_ms": 1495
     }
   ],
   "https://prices.brainy.ae/mcp": [
@@ -776,6 +836,11 @@
       "date": "2027-01-02",
       "state": "live_handshake_ok",
       "latency_ms": 3225
+    },
+    {
+      "date": "2027-01-03",
+      "state": "live_handshake_ok",
+      "latency_ms": 3655
     }
   ],
   "https://mcp.discond.ae/mcp": [
@@ -818,6 +883,11 @@
       "date": "2027-01-02",
       "state": "live_handshake_ok",
       "latency_ms": 2041
+    },
+    {
+      "date": "2027-01-03",
+      "state": "live_handshake_ok",
+      "latency_ms": 1492
     }
   ],
   "https://tandem.ac/mcp": [
@@ -875,6 +945,11 @@
       "date": "2027-01-02",
       "state": "live_handshake_ok",
       "latency_ms": 24105
+    },
+    {
+      "date": "2027-01-03",
+      "state": "unreachable",
+      "latency_ms": 39212
     }
   ],
   "https://jasonlau.academy/mcp": [
@@ -932,6 +1007,11 @@
       "date": "2027-01-02",
       "state": "live_handshake_ok",
       "latency_ms": 38879
+    },
+    {
+      "date": "2027-01-03",
+      "state": "live_handshake_ok",
+      "latency_ms": 3337
     }
   ],
   "https://colleague.ac/polls/mcp": [
@@ -989,6 +1069,11 @@
       "date": "2027-01-02",
       "state": "live_handshake_ok",
       "latency_ms": 13611
+    },
+    {
+      "date": "2027-01-03",
+      "state": "live_handshake_ok",
+      "latency_ms": 5476
     }
   ],
   "https://mcp.pantheon.ad/mcp": [
@@ -1046,6 +1131,11 @@
       "date": "2027-01-02",
       "state": "live_handshake_ok",
       "latency_ms": 10080
+    },
+    {
+      "date": "2027-01-03",
+      "state": "live_handshake_ok",
+      "latency_ms": 1471
     }
   ],
   "https://api.tide.ad/mcp": [
@@ -1103,6 +1193,11 @@
       "date": "2027-01-02",
       "state": "live_handshake_ok",
       "latency_ms": 23627
+    },
+    {
+      "date": "2027-01-03",
+      "state": "live_handshake_ok",
+      "latency_ms": 22522
     }
   ],
   "https://app.apogee.ad/mcp": [
@@ -1160,6 +1255,11 @@
       "date": "2027-01-02",
       "state": "auth_gated_live",
       "latency_ms": 1848
+    },
+    {
+      "date": "2027-01-03",
+      "state": "auth_gated_live",
+      "latency_ms": 1303
     }
   ],
   "https://careercopilot.academy/api/mcp": [
@@ -1217,6 +1317,11 @@
       "date": "2027-01-02",
       "state": "auth_gated_live",
       "latency_ms": 1056
+    },
+    {
+      "date": "2027-01-03",
+      "state": "auth_gated_live",
+      "latency_ms": 551
     }
   ],
   "https://mcp.nineloops.ae/mcp": [
@@ -1291,6 +1396,11 @@
       "date": "2027-01-02",
       "state": "auth_gated_live",
       "latency_ms": 950
+    },
+    {
+      "date": "2027-01-03",
+      "state": "auth_gated_live",
+      "latency_ms": 573
     }
   ],
   "https://googleads-mcp.mycontent.academy/mcp": [
@@ -1348,6 +1458,11 @@
       "date": "2027-01-02",
       "state": "auth_gated_live",
       "latency_ms": 2384
+    },
+    {
+      "date": "2027-01-03",
+      "state": "auth_gated_live",
+      "latency_ms": 11547
     }
   ],
   "https://mcp.snag.ac/mcp": [
@@ -1405,6 +1520,11 @@
       "date": "2027-01-02",
       "state": "auth_gated_live",
       "latency_ms": 2697
+    },
+    {
+      "date": "2027-01-03",
+      "state": "auth_gated_live",
+      "latency_ms": 2496
     }
   ],
   "https://api.serviceengineer.academy/mcp": [
@@ -1462,6 +1582,11 @@
       "date": "2027-01-02",
       "state": "auth_gated_live",
       "latency_ms": 1449
+    },
+    {
+      "date": "2027-01-03",
+      "state": "auth_gated_live",
+      "latency_ms": 974
     }
   ],
   "https://mcp.framerfy.ae/mcp": [
@@ -1499,6 +1624,11 @@
       "date": "2027-01-02",
       "state": "auth_gated_live",
       "latency_ms": 9308
+    },
+    {
+      "date": "2027-01-03",
+      "state": "auth_gated_live",
+      "latency_ms": 4049
     }
   ],
   "https://api.inference.sh/mcp": [
@@ -1556,6 +1686,11 @@
       "date": "2027-01-02",
       "state": "auth_gated_live",
       "latency_ms": 2546
+    },
+    {
+      "date": "2027-01-03",
+      "state": "auth_gated_live",
+      "latency_ms": 2025
     }
   ],
   "https://sh.inference.ac": [
@@ -1613,6 +1748,11 @@
       "date": "2027-01-02",
       "state": "auth_gated_live",
       "latency_ms": 2571
+    },
+    {
+      "date": "2027-01-03",
+      "state": "auth_gated_live",
+      "latency_ms": 1804
     }
   ],
   "https://mcp.tributs.ad/mcp": [
@@ -1670,6 +1810,11 @@
       "date": "2027-01-02",
       "state": "auth_gated_live",
       "latency_ms": 2946
+    },
+    {
+      "date": "2027-01-03",
+      "state": "auth_gated_live",
+      "latency_ms": 3331
     }
   ],
   "https://mcp.grovisor.ae/": [
@@ -1707,6 +1852,11 @@
       "date": "2027-01-02",
       "state": "unreachable",
       "latency_ms": 4067
+    },
+    {
+      "date": "2027-01-03",
+      "state": "unreachable",
+      "latency_ms": 2899
     }
   ],
   "https://compare.ac/api/mcp": [
@@ -1764,6 +1914,11 @@
       "date": "2027-01-02",
       "state": "unreachable",
       "latency_ms": 27549
+    },
+    {
+      "date": "2027-01-03",
+      "state": "unreachable",
+      "latency_ms": 27414
     }
   ],
   "https://employerofrecord.ae/mcp": [
@@ -1801,6 +1956,11 @@
       "date": "2027-01-02",
       "state": "live_handshake_ok",
       "latency_ms": 1468
+    },
+    {
+      "date": "2027-01-03",
+      "state": "live_handshake_ok",
+      "latency_ms": 993
     }
   ],
   "https://employerofrecord.ae/mcp/account": [
@@ -1838,6 +1998,11 @@
       "date": "2027-01-02",
       "state": "auth_gated_live",
       "latency_ms": 1254
+    },
+    {
+      "date": "2027-01-03",
+      "state": "auth_gated_live",
+      "latency_ms": 905
     }
   ],
   "https://public-api.spiral.ad/mcp": [
@@ -1895,6 +2060,11 @@
       "date": "2027-01-02",
       "state": "auth_gated_live",
       "latency_ms": 5748
+    },
+    {
+      "date": "2027-01-03",
+      "state": "auth_gated_live",
+      "latency_ms": 12041
     }
   ],
   "https://app.hirevana.ae/mcp": [
@@ -1932,6 +2102,11 @@
       "date": "2027-01-02",
       "state": "unreachable",
       "latency_ms": 44855
+    },
+    {
+      "date": "2027-01-03",
+      "state": "live_handshake_ok",
+      "latency_ms": 1562
     }
   ],
   "https://chef.brainy.ae/mcp": [
@@ -1966,6 +2141,11 @@
       "date": "2027-01-02",
       "state": "live_handshake_ok",
       "latency_ms": 30448
+    },
+    {
+      "date": "2027-01-03",
+      "state": "live_handshake_ok",
+      "latency_ms": 14314
     }
   ],
   "https://newscience.ac/api/mcp": [
@@ -2003,6 +2183,11 @@
       "date": "2027-01-02",
       "state": "unreachable",
       "latency_ms": 27292
+    },
+    {
+      "date": "2027-01-03",
+      "state": "unreachable",
+      "latency_ms": 27366
     }
   ],
   "https://newscience.ac/api/mcp/fda-dates": [
@@ -2145,6 +2330,11 @@
       "date": "2027-01-02",
       "state": "unreachable",
       "latency_ms": 27393
+    },
+    {
+      "date": "2027-01-03",
+      "state": "unreachable",
+      "latency_ms": 27454
     }
   ],
   "https://newscience.ac/api/mcp/biotech-stock-screener": [
@@ -2269,6 +2459,11 @@
       "date": "2027-01-02",
       "state": "auth_gated_live",
       "latency_ms": 2533
+    },
+    {
+      "date": "2027-01-03",
+      "state": "auth_gated_live",
+      "latency_ms": 1115
     }
   ],
   "https://newscience.ac/api/mcp/partner-seekers": [
@@ -2319,6 +2514,11 @@
       "date": "2027-01-02",
       "state": "live_handshake_ok",
       "latency_ms": 934
+    },
+    {
+      "date": "2027-01-03",
+      "state": "live_handshake_ok",
+      "latency_ms": 493
     }
   ]
 }

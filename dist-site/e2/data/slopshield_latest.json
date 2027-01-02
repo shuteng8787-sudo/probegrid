@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T17:07:25Z",
+  "generated_at": "2027-01-02T17:08:02Z",
   "summary": {
     "packages_watched": 50,
     "suddenly_claimed_alert": 0,
@@ -15,7 +15,7 @@
       "package": "mcp-auth-proxy",
       "http_status": 200,
       "status": "newly_registered_watch",
-      "age_days": 655,
+      "age_days": 656,
       "releases_count": 1,
       "has_repo": false
     },
@@ -24,7 +24,7 @@
       "package": "mcp-schema-lint",
       "http_status": 200,
       "status": "newly_registered_watch",
-      "age_days": 285,
+      "age_days": 286,
       "releases_count": 2,
       "has_repo": false
     },
@@ -33,7 +33,7 @@
       "package": "react-codeshift",
       "http_status": 200,
       "status": "newly_registered_watch",
-      "age_days": 351,
+      "age_days": 352,
       "releases_count": 1,
       "has_repo": false
     },
@@ -447,7 +447,7 @@
       "package": "fastapi-mcp-router",
       "http_status": 200,
       "status": "established_package",
-      "age_days": 305,
+      "age_days": 306,
       "releases_count": 13,
       "has_repo": true
     },
@@ -456,7 +456,7 @@
       "package": "pytest-llm-assert",
       "http_status": 200,
       "status": "established_package",
-      "age_days": 334,
+      "age_days": 335,
       "releases_count": 7,
       "has_repo": true
     }

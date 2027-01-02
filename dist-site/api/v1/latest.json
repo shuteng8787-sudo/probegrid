@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "project": "ProbeGrid",
-  "generated_at": "2027-01-01T22:00:16Z",
+  "generated_at": "2027-01-02T17:10:37Z",
   "license": "MIT",
   "disclaimer": "Objective open-data technical telemetry only; not security certification, endorsement, or legal advice.",
   "summary": {
@@ -19,8 +19,8 @@
         "auth_other": 1,
         "json_ok": 16,
         "sse_ok": 5,
-        "timeout": 5,
-        "tls_eof_or_handshake": 1
+        "timeout": 4,
+        "tls_eof_or_handshake": 2
       },
       "vantage_point": "single-node IP (multi-ASN probing on roadmap; HTTP 429 excluded from uptime denominator)"
     },
@@ -35,15 +35,15 @@
     },
     "e3_agentspec": {
       "domains_scanned": 50,
-      "llms_pass": 29,
-      "llms_partial": 3,
+      "llms_pass": 25,
+      "llms_partial": 2,
       "tdmrep_pass": 0,
-      "a2a_pass": 2
+      "a2a_pass": 1
     },
     "e4_techoracle": {
-      "ledger_total": 168,
-      "new_commitments": 18,
-      "open_count": 168,
+      "ledger_total": 183,
+      "new_commitments": 15,
+      "open_count": 183,
       "resolved_count": 0,
       "newly_resolved": 0,
       "deferred_unresolvable_count": 0,
